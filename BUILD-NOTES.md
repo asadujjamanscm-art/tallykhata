@@ -212,12 +212,22 @@ phone, both required, with a back button to welcome. Optional
 profile fields (owner name, business type, NID, business age,
 address) no longer appear on the first-run path; they remain in
 Settings. APK `tallykhata-v1.5.apk`, 4,763,996 bytes, SHA-256
-`ed093091383e013c565e36afc39e83251b8ff213534887300e0662123d4a5861`,
+`763412d052a807957dc65454f31c737a15fc56dd8f36967c3d5e8ae960be6094`,
 same pinned certificate, apksigner v2+v3 verifies, zipalign pass.
 Entry diff vs v1.4: AndroidManifest.xml and khata asset only
 (481/483 byte-identical). Business Tools v2.61: 5,367,281 bytes,
 SHA-256
-`8bc1ba76f5919d63f7fb6789d4929c4145e5d2b15442d507b991181c4c8dce4e`,
+`7a1b36cd2f8929005af5d410234012ba1808e8299cd3d2e8f0364a9a184391e2`,
 entry diff vs v2.60 manifest + khata asset only (496/498
 byte-identical, other 10 tools untouched). Tests: 477 khata
 checks, 0 failures; theme/bank-tools/export-naming ALL PASS.
+Code-email phone check: `khata-signup` edge function v5 stamps
+`signup_phone` + `institution_name` into the OTP shell user's
+user_metadata (app sends institution with sendSignupCode; recovery
+-email change stamps the account phone), so the Magic link /
+Confirm signup templates can show "সাইনআপের ফোন নম্বর /
+Signup phone number: {{ .Data.signup_phone }}" in the email body.
+Verified live with a throwaway example.com address: function
+returned ok, SQL showed signup_phone + institution_name on the
+shell user, test user deleted. Template body lines are added in
+the Supabase dashboard (browser step).

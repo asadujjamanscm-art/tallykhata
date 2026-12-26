@@ -25,7 +25,7 @@ TallyKhata একটি স্বতন্ত্র Android অ্যাপ — 
 
 | ফাইল | আকার | SHA-256 |
 | --- | --- | --- |
-| `tallykhata-v1.5.apk` | 4,763,996 bytes (প্রায় 4.5 MB) | `ed093091383e013c565e36afc39e83251b8ff213534887300e0662123d4a5861` |
+| `tallykhata-v1.5.apk` | 4,763,996 bytes (প্রায় 4.5 MB) | `763412d052a807957dc65454f31c737a15fc56dd8f36967c3d5e8ae960be6094` |
 
 প্যাকেজ: `com.salamtraders.tallykhata` · সংস্করণ 1.5 (versionCode 6)
 
@@ -77,7 +77,7 @@ Get the latest release:
 
 | File | Size | SHA-256 |
 | --- | --- | --- |
-| `tallykhata-v1.5.apk` | 4,763,996 bytes (about 4.5 MB) | `ed093091383e013c565e36afc39e83251b8ff213534887300e0662123d4a5861` |
+| `tallykhata-v1.5.apk` | 4,763,996 bytes (about 4.5 MB) | `763412d052a807957dc65454f31c737a15fc56dd8f36967c3d5e8ae960be6094` |
 
 Package: `com.salamtraders.tallykhata` · Version 1.3 (versionCode 4)
 

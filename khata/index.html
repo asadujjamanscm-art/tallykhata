@@ -2810,11 +2810,11 @@ function renderSetup(){
       if($('setupSignupRecoveryErr').textContent)ok=false;
       if(!ok)return;
       var sbtn=$('setupSignupBtn');sbtn.disabled=true;sbtn.textContent=T('sendingCode');
-      syncSendSignupCode(phone,rec).then(function(){
+      syncSendSignupCode(phone,rec,biz).then(function(){
         sbtn.disabled=false;sbtn.textContent=T('syncSignup');
         openEmailCodeSheet({title:T('verifyEmailTitle'),note:T('verifyEmailNote'),
           email:rec,confirmLabel:T('verifyBtn'),
-          onResend:function(){return syncSendSignupCode(phone,rec);},
+          onResend:function(){return syncSendSignupCode(phone,rec,biz);},
           onVerify:function(code){
             return syncSignup(phone,pass,rec,code).then(function(){
               var save=(state&&String(state.business||'').trim())
@@ -3293,9 +3293,10 @@ function syncLogin(phone,password){
    account yet); verifySignupCode proves the code server-side and
    only then creates the account with that verified recovery email.
    The legacy unverified 'signup' action is refused by the server. */
-function syncSendSignupCode(phone,email){
+function syncSendSignupCode(phone,email,institution){
   return sbFetch('/functions/v1/khata-signup',
-    {body:{action:'sendSignupCode',phone:phone,email:email}});
+    {body:{action:'sendSignupCode',phone:phone,email:email,
+      institution:institution||''}});
 }
 function syncSignup(phone,password,recoveryEmail,code){
   return sbFetch('/functions/v1/khata-signup',
@@ -3621,11 +3622,11 @@ function wireSyncPanel(){
   if(su)su.onclick=function(){
     var v=syncFormValues(true);if(!v)return;
     su.disabled=true;
-    syncSendSignupCode(v.phone,v.rec).then(function(){
+    syncSendSignupCode(v.phone,v.rec,state&&state.business).then(function(){
       su.disabled=false;
       openEmailCodeSheet({title:T('verifyEmailTitle'),note:T('verifyEmailNote'),
         email:v.rec,confirmLabel:T('verifyBtn'),
-        onResend:function(){return syncSendSignupCode(v.phone,v.rec);},
+        onResend:function(){return syncSendSignupCode(v.phone,v.rec,state&&state.business);},
         onVerify:function(code){
           return syncSignup(v.phone,v.pass,v.rec,code).then(function(){
             closeSheet();toast(T('signupDone'));renderSettings();
