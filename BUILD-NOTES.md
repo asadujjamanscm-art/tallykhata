@@ -124,3 +124,26 @@ thick red/green tally bars). APK `tallykhata-v1.1.apk`,
 4,759,900 bytes, SHA-256
 `6165e01bd577f48dfaa166a164138aeb753bf65e7e943c4db7ee451dd9b5ed5c`,
 same pinned certificate, apksigner v2+v3 verifies, zipalign pass.
+
+## v1.2 (versionCode 3)
+
+Derived from Business Tools v2.58 (vc70) the same way. Changes vs
+v1.1: prominent logout — account card at the top of Settings (phone
+number, sync status, big লগআউট / Log out button) plus the cloud-sync
+panel button, both opening a confirm sheet (local হিসাব stays on the
+phone, sync pauses, log in again anytime); the sync pill tap now
+opens Settings instead of syncing (Sync now remains in the panel).
+Password recovery: the OTP request carries
+`options.email_redirect_to` pointing at this repository, and the
+forgot-password sheet says the code arrives by email and is entered
+in the app. Launcher icon/splash optically centred: the indigo spine
+blends into the background, so the artwork shifts left by
+(spine-off)/2 and the dominant white page is centred in the circle
+(measured white-page centre x=256/512 in legacy, adaptive and
+launcher-circle renders); foreground/legacy ledger slightly smaller
+so circle masking does not clip it. APK `tallykhata-v1.2.apk`,
+4,759,900 bytes, SHA-256
+`3ad6d5e13781b69f7a496ee891ae3679a6846c9faae9fe813dfead3104eead8a`,
+same pinned certificate, apksigner v2+v3 verifies, zipalign pass.
+Entry diff vs v1.1: AndroidManifest.xml, khata asset, launcher icons
+and splash images only.

@@ -428,6 +428,12 @@
   .cash-aday>span:last-child{text-align:right}
   .sync-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--kh-line);background:var(--kh-soft);color:var(--kh-ink);border-radius:999px;padding:0 10px;font-size:11.5px;font-weight:700;height:26px;min-height:26px;line-height:1;white-space:nowrap;flex:none}
   .sync-pill.ok{color:var(--kh-debo)} .sync-pill.warn{color:var(--kh-amber)}
+  /* v2.58/v1.2: prominent account card at top of Settings + big logout */
+  .account-card{border:1.5px solid var(--kh-primary)}
+  .account-phone{font-size:20px;font-weight:800;color:var(--kh-ink);letter-spacing:.02em;margin:2px 0 4px}
+  .account-status{font-size:14px;font-weight:700;color:var(--kh-muted);margin-bottom:12px}
+  .account-status.ok{color:var(--kh-debo)} .account-status.warn{color:var(--kh-amber)}
+  .logout-big{width:100%;min-height:56px;font-size:17px;border-radius:999px}
   /* v2.54: Synced pill inside the main card beside the business
      name — no separate row wasting space, no layout shift. */
   .cash-biz{display:flex;align-items:center;gap:10px}
@@ -1486,7 +1492,12 @@ var KH_STR={
   forgotPin:['PIN ভুলে গেছি','Forgot PIN'],
   pinRecoverNote:['সাইনআপের পাসওয়ার্ড দিলে নতুন PIN বসাতে পারবেন।','Enter your account password to set a new PIN.'],
   pinRecoverNoLogin:['PIN ফেরত পেতে আগে সেটিংস থেকে সিঙ্ক অ্যাকাউন্টে লগইন করুন।','Log in to the sync account in Settings first to recover the PIN.'],
-  otpSent:['রিকভারি ইমেইলে কোড পাঠানো হয়েছে।','A code was sent to the recovery email.'],
+  otpSent:['রিকভারি ইমেইলে কোড পাঠানো হয়েছে — কোডটি এখানে বসান।','A code was sent to the recovery email — enter the code here.'],
+  forgotNote:['রিকভারি ইমেইলে একটি কোড যাবে — কোডটি এখানে বসিয়ে নতুন পাসওয়ার্ড দিন।','A code will arrive by email — enter the code here and set a new password.'],
+  accountTitle:['অ্যাকাউন্ট','Account'],
+  logoutQ:['লগআউট করবেন?','Log out?'],
+  logoutNote:['এই ফোনের হিসাব ফোনেই থাকবে — কিছুই মুছবে না। লগআউট থাকলে ক্লাউড সিঙ্ক বন্ধ থাকবে। যেকোনো সময় আবার লগইন করা যাবে।','Your accounts stay on this phone — nothing will be deleted. Cloud sync pauses while logged out. You can log in again anytime.'],
+  logoutDone:['লগআউট হয়ে গেছে ✓','Logged out ✓'],
   otpCode:['ইমেইলের কোড','Email code'],newPass:['নতুন পাসওয়ার্ড','New password'],
   passResetDone:['পাসওয়ার্ড বদলে গেছে — এখন লগইন করুন।','Password changed — please log in now.'],
   sendCode:['কোড পাঠাই','Send code'],resetPassBtn:['পাসওয়ার্ড বদলাই','Change password'],
@@ -3021,8 +3032,10 @@ function syncPillHtml(){
 function wireSyncPill(){
   var b=$('syncPill');if(!b)return;
   b.onclick=function(){
-    if(syncSession)syncNow(true);
-    else go({view:'settings'});
+    /* v2.58/v1.2: pill tap opens Settings — account card with the big
+       logout button when logged in, login form when logged out.
+       Sync-now remains in the cloud sync panel. */
+    go({view:'settings'});
   };
 }
 function setSyncStatus(st){
@@ -3253,6 +3266,30 @@ function doFreshWipe(){
     });
   }).catch(function(e){khResetting=false;throw e;});
 }
+function syncStatusText(){
+  return syncStatus==='synced'?T('syncedOk'):syncStatus==='syncing'?T('syncing')
+    :syncStatus==='offline'?T('syncOffline'):T('syncPending');
+}
+function accountCardHtml(){
+  if(!syncSession)return '';
+  var cls=syncStatus==='synced'?' ok':(syncStatus==='offline'||syncStatus==='pending')?' warn':'';
+  return '<section class="panel part-panel account-card" id="accountCard"><h2>'+T('accountTitle')+'</h2>'+
+    '<div class="account-phone">'+esc(syncSession.phone)+'</div>'+
+    '<div class="account-status'+cls+'">'+syncStatusText()+'</div>'+
+    '<button type="button" class="act-btn danger logout-big" id="accountLogoutBtn">'+T('syncLogout')+'</button></section>';
+}
+function openLogoutSheet(){
+  if(!syncSession)return;
+  openSheet('<div class="sheet-title">'+T('logoutQ')+'</div>'+
+    '<div class="note">'+T('syncAs')+'<b>'+esc(syncSession.phone)+'</b></div>'+
+    '<div class="pin-warn"><span class="pin-warn-ico">'+INFO_SVG+'</span><span>'+T('logoutNote')+'</span></div>'+
+    '<div class="actions"><button type="button" class="act-btn" id="logoutNoBtn">'+T('cancel')+'</button>'+
+    '<button type="button" class="act-btn danger" id="logoutConfirmBtn">'+T('syncLogout')+'</button></div>');
+  $('logoutNoBtn').onclick=closeSheet;
+  $('logoutConfirmBtn').onclick=function(){
+    syncLogout();closeSheet();toast(T('logoutDone'));renderSettings();
+  };
+}
 function syncPanelHtml(){
   if(syncSession){
     return '<div class="note">'+T('syncAs')+'<b>'+esc(syncSession.phone)+'</b> · '+
@@ -3309,10 +3346,11 @@ function wireSyncPanel(){
   var sn=$('syncNowBtn');
   if(sn)sn.onclick=function(){syncNow(true).then(function(){renderSettings();});};
   var lo=$('syncLogoutBtn');
-  if(lo)lo.onclick=function(){syncLogout();renderSettings();};
+  if(lo)lo.onclick=openLogoutSheet;
 }
 function openForgotPassSheet(onDone){
   openSheet('<div class="sheet-title">'+T('forgotPass')+'</div>'+
+    '<div class="note">'+T('forgotNote')+'</div>'+
     '<label for="fpPhone">'+T('syncPhone')+'</label>'+
     '<input type="tel" id="fpPhone" inputmode="numeric" value="">'+
     '<label for="fpEmail">'+T('syncRecovery')+'</label>'+
@@ -3326,9 +3364,10 @@ function openForgotPassSheet(onDone){
     var email=($('fpEmail').value||'').trim().toLowerCase();
     if(!/^01[0-9]{9}$/.test(phone)||!email){showErr('fpErr',T('syncBadPhone'));return;}
     $('fpSend').disabled=true;
-    sbFetch('/auth/v1/otp',{body:{email:email,create_user:true}}).then(function(){
+    sbFetch('/auth/v1/otp',{body:{email:email,create_user:true,options:{email_redirect_to:'https://github.com/asadujjamanscm-art/tallykhata'}}}).then(function(){
       toast(T('otpSent'));
       openSheet('<div class="sheet-title">'+T('forgotPass')+'</div>'+
+        '<div class="note">'+T('otpSent')+'</div>'+
         '<label for="fpCode">'+T('otpCode')+'</label>'+
         '<input type="text" id="fpCode" inputmode="numeric" autocomplete="one-time-code" value="">'+
         passFieldHtml('fpNew','newPass','new-password')+
@@ -3389,7 +3428,7 @@ function renderSettings(){
   $('barTitle').textContent=T('settings');
   var t=khTotals(state);
   var archived=state.people.filter(function(p){return p.archived;});
-  var html='<section class="panel part-panel"><h2>'+T('language')+'</h2>'+
+  var html=accountCardHtml()+'<section class="panel part-panel"><h2>'+T('language')+'</h2>'+
     '<div class="seg"><button type="button" id="setLangBn" class="'+(khLang==='bn'?'on':'')+'">বাংলা</button>'+
     '<button type="button" id="setLangEn" class="'+(khLang==='en'?'on':'')+'">English</button></div></section>';
   html+='<section class="panel part-panel"><h2>'+T('profileSettings')+'</h2>'+
@@ -3458,6 +3497,7 @@ function renderSettings(){
     if(ocp&&ocp.scrollIntoView)ocp.scrollIntoView({block:'center'});
     var oci=$('openingCash');if(oci){oci.focus();if(oci.select)oci.select();}}
   wireSyncPanel();
+  var alb=$('accountLogoutBtn');if(alb)alb.onclick=openLogoutSheet;
   $('setLangBn').onclick=function(){setLang('bn');};
   $('setLangEn').onclick=function(){setLang('en');};
   $('bizSave').onclick=function(){

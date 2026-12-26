@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Build standalone TallyKhata APK by deriving it from Business Tools v2.56.
+"""Build standalone TallyKhata APK by deriving it from Business Tools v2.58.
 
 Manual packaging (Gradle daemon is blocked in this environment): every dex,
 native library and resource entry is carried over byte-identical from the
-verified v2.56 APK except the deliberate changes below. The result is
+verified v2.58 APK except the deliberate changes below. The result is
 zipaligned and signed with the real apksigner + pinned keystore
 (signing/debug.keystore, same certificate as Business Tools). No signature
 is ever hand-rolled. Keystore passwords come from the environment
 (KS_PASS / KEY_PASS / KEY_ALIAS), never from this file.
 
-Deliberate changes vs business-tools-v2.57.apk:
+Deliberate changes vs business-tools-v2.58.apk:
   * AndroidManifest.xml (binary): package -> com.salamtraders.tallykhata,
-    versionCode 69 -> 2, versionName 2.57 -> 1.1, FileProvider/startup/
+    versionCode 70 -> 3, versionName 2.58 -> 1.2, FileProvider/startup/
     dynamic-receiver authorities re-based to the new package,
     MANAGE_EXTERNAL_STORAGE permission removed (khata does not use
     Downloads auto-detect; exports go through MediaStore), debuggable
@@ -46,10 +46,10 @@ import zipfile
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC_APK = os.path.join(ROOT, "business-tools-v2.57.apk")
+SRC_APK = os.path.join(ROOT, "business-tools-v2.58.apk")
 OUT_UNSIGNED = "/tmp/tallykhata-build/tallykhata-unsigned.apk"
 OUT_ALIGNED = "/tmp/tallykhata-build/tallykhata-aligned.apk"
-OUT_APK = os.path.join(ROOT, "tallykhata-v1.1.apk")
+OUT_APK = os.path.join(ROOT, "tallykhata-v1.2.apk")
 BT = os.path.expanduser("~/android-sdk/build-tools/35.0.0")
 JAVA_HOME = os.path.expanduser("~/jdk-21")
 ANDROID_JAR = os.path.expanduser("~/android-sdk/platforms/android-36/android.jar")
@@ -146,7 +146,7 @@ def patch_manifest(data):
             NEW_PKG + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
         OLD_PKG + ".fileprovider": NEW_PKG + ".fileprovider",
         OLD_PKG + ".androidx-startup": NEW_PKG + ".androidx-startup",
-        "2.57": "1.1",
+        "2.58": "1.2",
         # NOTE: OLD_PKG + ".MainActivity" intentionally NOT renamed:
         # that is the real class name inside classes10.dex.
     }
@@ -186,8 +186,8 @@ def patch_manifest(data):
                     continue
             if "versionCode" in attrs:
                 a, _, a_type, a_data = attrs["versionCode"]
-                assert a_type == 0x10 and a_data == 69, (a_type, a_data)
-                struct.pack_into("<I", chunk, a + 16, 2)
+                assert a_type == 0x10 and a_data == 70, (a_type, a_data)
+                struct.pack_into("<I", chunk, a + 16, 3)
                 patched["versionCode"] += 1
             if "debuggable" in attrs:
                 a, _, a_type, a_data = attrs["debuggable"]
@@ -254,23 +254,30 @@ def gradient(size, top=INDIGO, bottom=INDIGO_DARK):
 
 
 def draw_ledger(img, cx, cy, w):
-    """Bold white ledger perfectly centred at (cx, cy) incl. shadow.
+    """Bold white ledger OPTICALLY centred at (cx, cy).
 
-    v1.1 icon fix: big taka sign + thick red/green tally bars,
-    readable at launcher size. Artwork bounding box (page + offset
-    back cover) is centred on (cx, cy) for adaptive-icon masking.
+    v1.1: big taka sign + thick red/green tally bars, readable at
+    launcher size. v1.2 optical centering: the indigo spine blends
+    into the indigo background, so centring the full artwork bbox
+    made the visible white page sit right of centre (user
+    screenshot). The artwork is shifted left by (spine_w-off)/2 so
+    the dominant white page itself is centred on cx (its centre was
+    cx+(spine_w-off)/2); spine and lavender back cover are the
+    accounted offsets on either side.
+    Vertically the visible bbox (page + cover below) stays centred.
     """
     from PIL import ImageFont
     d = ImageDraw.Draw(img)
     h = w * 1.12
     off = w * 0.045
-    x0, y0 = cx - (w + off) / 2, cy - (h + off) / 2
+    spine_w = w * 0.17
+    x0 = cx - (w + off) / 2 - (spine_w - off) / 2
+    y0 = cy - (h + off) / 2
     x1, y1 = x0 + w, y0 + h
     r = w * 0.10
     d.rounded_rectangle([x0 + off, y0 + off, x1 + off, y1 + off],
                         radius=r, fill=LAVENDER + (255,))
     d.rounded_rectangle([x0, y0, x1, y1], radius=r, fill=PAGE + (255,))
-    spine_w = w * 0.17
     d.rounded_rectangle([x0, y0, x0 + spine_w, y1], radius=min(r, spine_w / 2), fill=INDIGO + (255,))
     d.rectangle([x0 + spine_w - r, y0, x0 + spine_w, y1], fill=INDIGO + (255,))
     font = ImageFont.truetype(
@@ -297,10 +304,10 @@ def icon_png(size, kind):
         img = gradient(S).convert("RGBA")
     elif kind == "foreground":
         img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-        draw_ledger(img, S / 2, S / 2, S * 0.58)  # centred in adaptive safe zone
+        draw_ledger(img, S / 2, S / 2, S * 0.46)  # inside adaptive safe zone, circle-mask safe
     else:
         img = gradient(S).convert("RGBA")
-        draw_ledger(img, S / 2, S / 2, S * 0.70)
+        draw_ledger(img, S / 2, S / 2, S * 0.64)
         if kind == "round":
             mask = Image.new("L", (S, S), 0)
             ImageDraw.Draw(mask).ellipse([0, 0, S, S], fill=255)
