@@ -231,3 +231,26 @@ Verified live with a throwaway example.com address: function
 returned ok, SQL showed signup_phone + institution_name on the
 shell user, test user deleted. Template body lines are added in
 the Supabase dashboard (browser step).
+
+## v1.6 (versionCode 7) / Business Tools v2.62 (versionCode 74)
+
+Urgent fix from on-device test 2026-12-26: the project mints
+8-digit email OTPs (mailer_otp_length), while the app code sheet
+had 6 boxes and the edge function only accepted 6 digits, so the
+real signup code could not be entered. Code sheet now has 8 boxes,
+accepts 6-8 digits (paste spreads), and all BN/EN text no longer
+claims a digit count. Edge function khata-signup v6 accepts 6-8
+digit codes and creates the OTP shell user CONFIRMED with
+signup_phone/institution_name already stamped, so the only code
+mail is the magic-link template rendered after the metadata exists
+(previously the unconfirmed shell fired the Confirm-signup mail at
+creation and the phone/institution lines did not appear).
+APKs: tallykhata-v1.6.apk 4,805,155 bytes SHA-256
+8813857af0e2bcde7e67d9085b6488c93cfa21ce68b712b638b64d44927f5971;
+business-tools-v2.62.apk 5,408,440 bytes SHA-256
+b51e23552f9dd6e5fba34e91a5d52865c30e0aa29a7e0078f654b9994d0d9c59.
+Same pinned certificate, apksigner v2+v3 verifies, zipalign pass,
+entry diff vs previous manifest + khata asset only. Tests: 478
+khata checks, 0 failures. Live edge test (throwaway example.com):
+sendSignupCode ok, shell confirmed with signup_phone +
+institution_name, no khata account created, test user deleted.

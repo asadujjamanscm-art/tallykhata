@@ -353,8 +353,8 @@
   @keyframes pinShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}
     30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
   .pin-boxes.shake{animation:pinShake .45s}
-  .pin-boxes.code-boxes{gap:8px}
-  .pin-boxes.code-boxes input.pin-digit{width:46px;height:58px;min-height:58px;font-size:26px}
+  .pin-boxes.code-boxes{gap:6px}
+  .pin-boxes.code-boxes input.pin-digit{width:36px;height:54px;min-height:54px;font-size:24px}
   .pin-actions{display:flex;gap:10px;margin-top:20px}
   .pin-actions .act-btn{border-radius:999px;padding:15px 10px}
   .pin-actions .act-btn:disabled{background:#f3e2e1;border-color:transparent;color:#8a6d6b;opacity:1;box-shadow:none}
@@ -1331,7 +1331,7 @@ var KH_STR={
   newAccount:['নতুন অ্যাকাউন্ট খুলি','Create account'],
   localStart:['অ্যাকাউন্ট ছাড়া শুরু করি','Start without an account'],
   welcomeTagline:['বাকি হিসাব, সহজে।','Due accounts, made simple.'],
-  emailCodeNote:['ইমেইলে ৬ সংখ্যার কোড যাবে।','A 6-digit code will be sent to this email.'],
+  emailCodeNote:['ইমেইলে যাচাই কোড যাবে।','A verification code will be sent to this email.'],
   passHint:['কমপক্ষে ৬ অক্ষর।','At least 6 characters.'],
   sendingCode:['কোড পাঠানো হচ্ছে…','Sending code…'],
   loggingIn:['লগইন হচ্ছে…','Logging in…'],
@@ -1497,7 +1497,7 @@ var KH_STR={
   syncPhone:['মোবাইল নম্বর','Mobile number'],syncPass:['পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)','Password (at least 6 characters)'],
   syncRecovery:['রিকভারি ইমেইল','Recovery email'],
   syncRecoveryOpt:['রিকভারি ইমেইল (ঐচ্ছিক)','Recovery email (optional)'],
-  syncRecoveryWarn:['সাইনআপের সময় ইমেইলে ৬ সংখ্যার কোড যাবে — কোড দিয়ে ইমেইল যাচাই না করলে সাইনআপ হবে না। এই ইমেইল দিয়েই পরে পাসওয়ার্ড ফেরত পাওয়া যাবে।','A 6-digit code will be sent to this email during signup — signup will not complete until the email is verified with the code. This email is also how a forgotten password is recovered later.'],
+  syncRecoveryWarn:['সাইনআপের সময় ইমেইলে যাচাই কোড যাবে — কোড দিয়ে ইমেইল যাচাই না করলে সাইনআপ হবে না। এই ইমেইল দিয়েই পরে পাসওয়ার্ড ফেরত পাওয়া যাবে।','A verification code will be sent to this email during signup — signup will not complete until the email is verified with the code. This email is also how a forgotten password is recovered later.'],
   syncSignup:['সাইনআপ করি','Sign up'],syncLogin:['লগইন করি','Log in'],syncLogout:['লগআউট','Log out'],
   syncNow:['এখনই সিঙ্ক করি','Sync now'],syncAs:['লগইন আছে: ','Logged in: '],
   syncedOk:['Synced ✓','Synced ✓'],syncPending:['সিঙ্ক বাকি আছে','Sync pending'],
@@ -1508,14 +1508,14 @@ var KH_STR={
   syncBadEmail:['সঠিক রিকভারি ইমেইল দিন।','Enter a valid recovery email.'],
   syncEmailReq:['সাইনআপের জন্য রিকভারি ইমেইল লাগবে — ইমেইল যাচাই ছাড়া সাইনআপ হবে না।','A recovery email is required for signup — signup cannot complete without email verification.'],
   verifyEmailTitle:['ইমেইল যাচাই করুন','Verify your email'],
-  verifyEmailNote:['ইমেইলে ৬ সংখ্যার কোড পাঠানো হয়েছে। কোডটি লিখুন — মেয়াদ ১ ঘণ্টা।','A 6-digit code was sent by email. Enter the code — it is valid for 1 hour.'],
+  verifyEmailNote:['ইমেইলে যাচাই কোড পাঠানো হয়েছে। পুরো কোডটি লিখুন — মেয়াদ ১ ঘণ্টা।','A verification code was sent by email. Enter the full code — it is valid for 1 hour.'],
   verifyBtn:['যাচাই করে সাইনআপ করি','Verify and sign up'],
   resendCode:['আবার কোড পাঠাই','Resend code'],
   codeSent:['কোড পাঠানো হয়েছে ✓','Code sent ✓'],
   codeWrong:['কোডটি মেলেনি বা মেয়াদ শেষ — আবার চেষ্টা করুন, প্রয়োজনে নতুন কোড পাঠান।','The code did not match or has expired — try again, or send a new code.'],
   signupDone:['সাইনআপ হয়ে গেছে ✓','Signed up ✓'],
   changeRecovery:['রিকভারি ইমেইল বদলাই','Change recovery email'],
-  changeRecoveryNote:['নতুন ইমেইলে ৬ সংখ্যার কোড যাবে — যাচাই হলেই রিকভারি ইমেইল বদলাবে।','A 6-digit code will go to the new email — the recovery email changes only after verification.'],
+  changeRecoveryNote:['নতুন ইমেইলে যাচাই কোড যাবে — যাচাই হলেই রিকভারি ইমেইল বদলাবে।','A verification code will go to the new email — the recovery email changes only after verification.'],
   recoveryChanged:['রিকভারি ইমেইল বদলে গেছে ✓','Recovery email changed ✓'],
   sendCodeBtn:['কোড পাঠাই','Send code'],
   verifyChangeBtn:['যাচাই করে বদলাই','Verify and change'],
@@ -2744,7 +2744,7 @@ function renderSetup(){
      account (tertiary). Business setup is its own step asking only
      business name + optional mobile; profile details live in
      Settings, not here. Signup = mobile + password + recovery
-     email, verified by the 6-digit emailed code. */
+     email, verified by the emailed code. */
   var step=syncSession?'business':(khSetupStep||'welcome');
   var langSeg='<div class="seg" style="margin-bottom:18px"><button type="button" id="setupLangBn" class="'+(khLang==='bn'?'on':'')+'">বাংলা</button>'+
     '<button type="button" id="setupLangEn" class="'+(khLang==='en'?'on':'')+'">English</button></div>';
@@ -3288,7 +3288,7 @@ function syncLogin(phone,password){
   });
 }
 /* Signup email verification (v2.60/v1.4): the recovery email is
-   REQUIRED and must be verified with a 6-digit emailed code BEFORE
+   REQUIRED and must be verified with a emailed code BEFORE
    the account is created. sendSignupCode emails the code (no
    account yet); verifySignupCode proves the code server-side and
    only then creates the account with that verified recovery email.
@@ -3307,11 +3307,12 @@ function syncSignup(phone,password,recoveryEmail,code){
         return commit(function(next){next.hisabStartDate=todayIso();});
     }).then(function(){return syncLogin(phone,password);});
 }
-/* 6-digit email code boxes, same premium style as the PIN boxes
+/* Email code boxes (up to 8 digits; server OTP length is
+   project-configured, currently 8 — accept 6-8), same premium style as the PIN boxes
    (auto-advance, paste spreads, backspace steps back, shake). */
 function codeBoxesHtml(prefix){
   var boxes='';
-  for(var i=0;i<6;i++)
+  for(var i=0;i<8;i++)
     boxes+='<input type="text" class="pin-digit" id="'+prefix+i+'" inputmode="numeric" '+
       'pattern="[0-9]*" maxlength="1" autocomplete="'+(i===0?'one-time-code':'off')+
       '" aria-label="'+T('otpCode')+' '+(i+1)+'">';
@@ -3319,11 +3320,11 @@ function codeBoxesHtml(prefix){
 }
 function getCode(prefix){
   var out='';
-  for(var i=0;i<6;i++){var el=$(prefix+i);out+=el?el.value:'';}
+  for(var i=0;i<8;i++){var el=$(prefix+i);out+=el?el.value:'';}
   return out;
 }
 function clearCode(prefix){
-  for(var i=0;i<6;i++){var el=$(prefix+i);
+  for(var i=0;i<8;i++){var el=$(prefix+i);
     if(el){el.value='';el.classList.remove('filled');}}
   var f=$(prefix+'0');if(f&&f.focus)f.focus();
 }
@@ -3332,18 +3333,18 @@ function shakeCode(prefix){
   if(box){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');}
 }
 function wireCodeBoxes(prefix,onChange){
-  for(var i=0;i<6;i++)(function(idx){
+  for(var i=0;i<8;i++)(function(idx){
     var el=$(prefix+idx);if(!el)return;
     el.addEventListener('input',function(){
       var v=el.value.replace(/[^0-9]/g,'');
       if(v.length>1){
-        for(var j=0;j<6;j++){var b=$(prefix+j);
+        for(var j=0;j<8;j++){var b=$(prefix+j);
           if(b){b.value=v.charAt(j)||'';b.classList.toggle('filled',!!b.value);}}
-        var nxt=$(prefix+Math.min(5,v.length));
+        var nxt=$(prefix+Math.min(7,v.length));
         if(nxt&&nxt.focus)nxt.focus();
       }else{
         el.value=v;el.classList.toggle('filled',!!v);
-        if(v&&idx<5){var n=$(prefix+(idx+1));if(n&&n.focus)n.focus();}
+        if(v&&idx<7){var n=$(prefix+(idx+1));if(n&&n.focus)n.focus();}
       }
       if(onChange)onChange(getCode(prefix));
     });
@@ -3381,7 +3382,7 @@ function openEmailCodeSheet(opts){
     '<div class="pin-actions"><button type="button" class="act-btn" id="emNo">'+T('cancel')+'</button>'+
     '<button type="button" class="act-btn primary" id="emYes" disabled>'+
     esc(opts.confirmLabel)+'</button></div></div>');
-  wireCodeBoxes('emCode',function(c){$('emYes').disabled=c.length!==6;});
+  wireCodeBoxes('emCode',function(c){$('emYes').disabled=c.length<6;});
   var left=60,timer=null;
   function tick(){
     var b=$('emResend');if(!b){clearInterval(timer);return;}
@@ -3402,7 +3403,7 @@ function openEmailCodeSheet(opts){
   $('emNo').onclick=function(){clearInterval(timer);closeSheet();};
   $('emYes').onclick=function(){
     var code=getCode('emCode');
-    if(code.length!==6)return;
+    if(code.length<6||code.length>8)return;
     $('emYes').disabled=true;
     opts.onVerify(code).then(function(){
       clearInterval(timer);
