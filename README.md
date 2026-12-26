@@ -1,0 +1,97 @@
+# TallyKhata
+
+## বাংলা
+
+TallyKhata একটি স্বতন্ত্র Android অ্যাপ — ব্যবসার দৈনন্দিন হিসাব রাখার জন্য ট্যালি খাতা ও ক্যাশবক্স, একসঙ্গে।
+
+### বৈশিষ্ট্য
+
+- **ট্যালি** — প্রতিটি ব্যক্তির দিলাম / পেলাম হিসাব, পূর্বের বাকি থেকে বর্তমান বাকি পর্যন্ত পরিষ্কার হিসাব, তাগাদা (বাকি আদায়ের তালিকা)।
+- **ক্যাশবক্স** — আজকের বেচা, বর্তমান ক্যাশ, আজ পেলাম / দিলাম, ক্যাটাগরি অনুযায়ী ক্যাশ ঢুকেছে / বেরিয়েছে, ক্যাশ মিলাই।
+- **সিঙ্ক** — নিজের মোবাইল নম্বর দিয়ে অ্যাকাউন্ট খুলে লগইন করলে হিসাব ক্লাউডে সিঙ্ক থাকে; ডেটা হারানোর ভয় থাকে না। একই অ্যাকাউন্টে লগইন করলে আগের হিসাব ফিরে আসে।
+- **PIN** — অ্যাপে ঐচ্ছিক PIN লক; অ্যাকাউন্টের পাসওয়ার্ড দিয়ে PIN রিসেট করা যায়।
+- **রিপোর্ট** — ব্যক্তির হিসাবের রিপোর্ট ও ক্যাশ রিপোর্ট শেয়ার / এক্সপোর্ট করা যায়।
+- বাংলা ও English — দুই ভাষাতেই ব্যবহার করা যায় (Settings থেকে বেছে নিন)।
+
+### ডাউনলোড
+
+সর্বশেষ সংস্করণ ডাউনলোড করুন:
+
+- **সব রিলিজ:** https://github.com/asadujjamanscm-art/tallykhata/releases/latest
+- **v1.0 সরাসরি APK:** https://github.com/asadujjamanscm-art/tallykhata/releases/download/v1.0/tallykhata-v1.0.apk
+
+| ফাইল | আকার | SHA-256 |
+| --- | --- | --- |
+| `tallykhata-v1.0.apk` | 4,690,268 bytes (প্রায় 4.5 MB) | `c85d27927b1f3ae7dcaa2de3617ee568031f5312f4ca51b68c62187ee86f5fd6` |
+
+প্যাকেজ: `com.salamtraders.tallykhata` · সংস্করণ 1.0 (versionCode 1)
+
+### ইনস্টল করার নিয়ম
+
+1. উপরের লিংক থেকে `tallykhata-v1.0.apk` ডাউনলোড করুন।
+2. ডাউনলোড করা ফাইলে ট্যাপ করুন।
+3. Android "unknown apps" / অজানা অ্যাপ ইনস্টলের অনুমতি চাইলে, যে অ্যাপ দিয়ে ডাউনলোড করেছেন (যেমন Chrome বা Files) সেটির জন্য অনুমতি দিন (**Allow from this source**), তারপর আবার ইনস্টল করুন।
+4. ইনস্টল শেষ হলে TallyKhata খুলুন।
+
+### প্রথম ব্যবহার
+
+- এই অ্যাপটি আলাদা অ্যাপ হিসেবে ইনস্টল হয় এবং **একদম নতুন (fresh) ডেটা** দিয়ে শুরু হয়।
+- আগে থেকে খাতা অ্যাকাউন্ট থাকলে **একই অ্যাকাউন্টে লগইন** করুন — সিঙ্ক থেকে আগের হিসাব নেমে আসবে।
+- অ্যাকাউন্ট না থাকলে নিজের মোবাইল নম্বর দিয়ে নতুন অ্যাকাউন্ট খুলুন, ব্যবসার নাম সেট করুন, তারপর হিসাব শুরু করুন।
+
+### সোর্স কোড সম্পর্কে
+
+এই রিপোজিটরিতে অ্যাপের টেক্সট সোর্স আছে: `khata/index.html`, `theme.js`, `MainActivity.java`, `build_tallykhata.py`, `BUILD-NOTES.md` এবং `vendor/jspdf.umd.min.js`।
+
+- ফন্ট (Inter, Noto Sans Bengali, Great Vibes) বাইনারি ফাইল বলে এখানে রাখা হয়নি; এগুলো SIL Open Font License-এর অধীনে প্রকাশিত ফন্ট এবং APK-র ভেতরে আছে।
+- সোর্সে Supabase-এর **anon (public client) key** আছে — এটি অ্যাপের সঙ্গে প্রকাশ্যে যাওয়া স্বাভাবিক ক্লায়েন্ট key; ডেটার সুরক্ষা দেয় সার্ভারের row-level security। কোনো গোপন key, সাইনিং key বা পাসওয়ার্ড এই রিপোজিটরিতে নেই।
+- APK কীভাবে তৈরি হয়েছে তার বিস্তারিত: [`BUILD-NOTES.md`](BUILD-NOTES.md)
+
+---
+
+## English
+
+TallyKhata is a standalone Android app for everyday business bookkeeping — a tally ledger and a cashbox in one app.
+
+### Features
+
+- **Tally** — per-person paid / received entries, from previous balance to current balance, with a dues (reminder) list.
+- **Cashbox** — today's sales, current cash, received / paid today, category-wise cash in and out, and cash reconciliation.
+- **Sync** — sign up with your own mobile number and your ledger syncs to the cloud, so data is not lost. Logging in with the same account restores your existing ledger.
+- **PIN** — optional PIN lock for the app; the PIN can be reset with your account password.
+- **Reports** — person ledger reports and cash reports can be shared and exported.
+- Available in Bangla and English (choose in Settings).
+
+### Download
+
+Get the latest release:
+
+- **All releases:** https://github.com/asadujjamanscm-art/tallykhata/releases/latest
+- **v1.0 direct APK:** https://github.com/asadujjamanscm-art/tallykhata/releases/download/v1.0/tallykhata-v1.0.apk
+
+| File | Size | SHA-256 |
+| --- | --- | --- |
+| `tallykhata-v1.0.apk` | 4,690,268 bytes (about 4.5 MB) | `c85d27927b1f3ae7dcaa2de3617ee568031f5312f4ca51b68c62187ee86f5fd6` |
+
+Package: `com.salamtraders.tallykhata` · Version 1.0 (versionCode 1)
+
+### How to install
+
+1. Download `tallykhata-v1.0.apk` from the link above.
+2. Tap the downloaded file.
+3. If Android asks about installing unknown apps, allow it for the app you downloaded with (for example Chrome or Files) — **Allow from this source** — then install again.
+4. Open TallyKhata when installation finishes.
+
+### First use
+
+- This app installs as its own app and starts with **completely fresh data**.
+- If you already have a khata account, **log in with the same account** — your existing ledger will sync down.
+- If you do not have an account, sign up with your own mobile number, set your business name, and start entering your ledger.
+
+### About the source code
+
+This repository contains the app's text source: `khata/index.html`, `theme.js`, `MainActivity.java`, `build_tallykhata.py`, `BUILD-NOTES.md`, and `vendor/jspdf.umd.min.js`.
+
+- The fonts (Inter, Noto Sans Bengali, Great Vibes) are binary files, so they are not stored here; they are SIL Open Font License fonts and are included inside the APK.
+- The source contains the Supabase **anon (public client) key** — the normal publishable client key that ships with the app; data protection comes from row-level security on the server. No secret keys, signing keys, or passwords are in this repository.
+- How the APK was built: [`BUILD-NOTES.md`](BUILD-NOTES.md)

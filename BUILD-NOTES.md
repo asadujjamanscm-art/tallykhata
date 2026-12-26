@@ -1,0 +1,112 @@
+# TallyKhata standalone APK — build notes
+
+`tallykhata-v1.0.apk` (package `com.salamtraders.tallykhata`, versionName
+1.0, versionCode 1) is the TallyKhata tool from Business Tools v2.56
+(vc68) packaged as its own app. Business Tools itself is untouched.
+The khata code is byte-identical to v2.56 (`khata/index.html` here,
+SHA-256 `5298c872…a317`): ট্যালি|ক্যাশবক্স, Supabase sync, PIN, reports,
+fresh-start — all as-is. It installs beside Business Tools with its own
+fresh data (separate package / WebView storage); signing in with the
+same khata account syncs from the same Supabase project and
+`khata_app_snapshots` table.
+
+## How it was packaged (manual packaging, disclosed)
+
+Gradle's daemon is blocked in this environment, so the APK was derived
+from the verified `business-tools-v2.56.apk` by `build_tallykhata.py`
+in this folder, then zipaligned and signed with the real `apksigner`
+(build-tools 35.0.0, JDK 21) using the same pinned keystore/certificate
+as Business Tools (cert SHA-256 `ed80ddad…cbd47c`, v2+v3 schemes).
+No signature was hand-rolled. Keystore passwords are passed to the
+script through environment variables and are not in this folder; there
+are no keys, PINs or signing material here.
+
+Entry-by-entry vs v2.56 (498 entries → 483): 428 kept byte-identical,
+15 dropped, 55 replaced, 0 added. Compression type of every kept entry
+is unchanged.
+
+Dropped (15): the other ten tools' web assets
+(`b2b/ cash/ dso/ history/ incentive/ kyc/ performance/ qr/ salam/
+upay/`) and `vendor/html2canvas.min.js` + `vendor/jsqr.min.js`, which
+khata never loads.
+
+Replaced (55):
+
+- `AndroidManifest.xml` (binary XML string-pool + attribute patch):
+  package → `com.salamtraders.tallykhata`, versionCode 68 → 1,
+  versionName 2.56 → 1.0, FileProvider / androidx-startup /
+  dynamic-receiver authorities re-based to the new package,
+  `MANAGE_EXTERNAL_STORAGE` permission removed (khata has no Downloads
+  auto-detect; exports/backup go through MediaStore),
+  `debuggable` true → false. The launcher activity class name stays
+  `com.salamtraders.cashkyc.MainActivity` — that is the real class in
+  the dex, and an activity class may live outside the app package.
+- `resources.arsc`: package name, app label "Business Tools" →
+  "TallyKhata", `package_name`/`custom_url_scheme` strings re-based.
+  Resource IDs unchanged.
+- `classes10.dex`: only `MainActivity` (+ its back callback), recompiled
+  with javac + d8 against compile-time stubs (stubs not dexed; runtime
+  resolves the real Capacitor/AndroidX classes from the other dexes,
+  which are byte-identical). Source: `MainActivity.java` here. Change:
+  Android back walks WebView history through inner khata screens to the
+  root, and one back press at the root exits/minimizes the app — no
+  dashboard to return to and no Business Tools double-back toast.
+- `assets/public/index.html`: dashboard replaced by a
+  `location.replace('./khata/index.html')` shim, so the app opens
+  directly into TallyKhata and the shim leaves no history entry for
+  back to loop into. (Khata's own in-app back arrow at the root still
+  points at `../index.html`, which now just re-enters khata home.)
+- `assets/capacitor.config.json`: `appId`/`appName` updated; plugin
+  config otherwise identical.
+- Launcher icons (ldpi–xxxhdpi legacy + round + adaptive
+  foreground/background, same file names/sizes, adaptive XML unchanged)
+  and all splash images: regenerated lavender/indigo ledger with
+  red দিলাম / green পেলাম tally marks.
+
+Everything else — all other dexes, Capacitor/native-bridge, plugins
+(Filesystem, Share, StatusBar, MediaStoreSave), `theme.js`,
+`native-export.js`, jsPDF and the four fonts — is byte-identical to
+v2.56. `theme.js` still contains the words "Business Tools" in a code
+comment and its localStorage key name; on a fresh install that has no
+visible effect and it was left untouched to keep the asset identical.
+
+## This folder
+
+- `khata/index.html` — the exact khata source shipped in the APK.
+- `vendor/` — GreatVibes.ttf, Inter-Regular/Bold.woff2,
+  NotoSansBengali-Regular/Bold.woff2, jspdf.umd.min.js (byte-identical
+  to the APK assets). No font license files exist in the project to
+  copy; Inter, Noto Sans Bengali and Great Vibes are SIL Open Font
+  License fonts.
+- `theme.js`, `MainActivity.java`, `build_tallykhata.py`, this file.
+
+## Secrets check
+
+Scanned: no `service_role` key, no `sb_secret_` key, no private keys,
+no keystore, no PIN. `khata/index.html` contains the Supabase **anon**
+(public client) key — its JWT `role` claim is `anon` — plus the project
+URL; that is the normal publishable client key the app ships with, and
+row-level security on `khata_app_snapshots` is what protects the data.
+
+## Verified locally
+
+- `aapt2 dump badging`: package `com.salamtraders.tallykhata`,
+  versionCode 1, versionName 1.0, label `TallyKhata`, launchable
+  activity set, only INTERNET + dynamic-receiver permissions,
+  minSdk 24 / targetSdk 36, adaptive icon at all densities.
+- `apksigner verify`: verifies, v2+v3, cert SHA-256
+  `ed80ddadb08f9e14418671af6cb5b749bd37dfd54c06ae864f9bcd7214cbd47c`
+  (same as Business Tools v2.56).
+- `zipalign -c 4`: successful.
+- Khata asset in APK == `src/khata/index.html` (hash above); fonts,
+  jsPDF, theme.js, native-export.js identical to v2.56.
+- `node tests/khata.test.js`: 420 checks, 0 failures.
+- Icon/splash previews rendered and inspected.
+
+## Not verified (needs the phone)
+
+Install beside Business Tools, first-open straight into TallyKhata,
+fresh-start/signup or login with the existing khata account and sync
+pull, one back press at khata root exiting, inner-screen back, entry /
+export to Downloads / WhatsApp share, status-bar look. None of this was
+tested on a device.
