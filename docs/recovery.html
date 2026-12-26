@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5454d4">
+<meta name="robots" content="noindex,nofollow">
+<title>TallyKhata — পাসওয়ার্ড রিকভারি</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+    font-family:"Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(160deg,#f4f3fa 0%,#e6e4f7 55%,#d9d6f2 100%);color:#171a2e}
+  .card{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:28px 24px 24px;
+    box-shadow:0 18px 50px rgba(55,48,163,.18),0 2px 8px rgba(55,48,163,.10)}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#3730a3}
+  .mark{width:42px;height:42px;border-radius:12px;flex:none;position:relative;
+    background:linear-gradient(160deg,#5454d4,#3730a3)}
+  .mark::before{content:"৳";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:23px;font-weight:800}
+  .lang{display:flex;background:#f4f3fa;border:1px solid #e0def2;border-radius:999px;padding:3px}
+  .lang button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font:inherit;
+    font-size:13.5px;font-weight:700;color:#565a7d;cursor:pointer}
+  .lang button.on{background:#5454d4;color:#fff}
+  h1{font-size:22px;margin:0 0 8px;line-height:1.35}
+  .note{font-size:14.5px;line-height:1.65;color:#565a7d;margin:0 0 18px}
+  label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px;color:#2b2e4a}
+  .pass-wrap{position:relative}
+  input{width:100%;font:inherit;font-size:16px;padding:13px 46px 13px 14px;border:1.5px solid #d8d5ee;
+    border-radius:14px;background:#fbfbfe;color:#171a2e;outline:none}
+  input:focus{border-color:#5454d4;background:#fff;box-shadow:0 0 0 3px rgba(84,84,212,.15)}
+  .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;
+    width:38px;height:38px;border-radius:10px;cursor:pointer;color:#565a7d;font-size:17px}
+  .err{display:none;margin-top:14px;padding:11px 13px;border-radius:12px;font-size:14px;line-height:1.55;
+    background:#fdf0ef;color:#b3261e;border:1px solid #f3c6c2}
+  .err.show{display:block}
+  .btn{width:100%;margin-top:20px;border:0;border-radius:14px;padding:15px;font:inherit;font-size:16px;
+    font-weight:800;color:#fff;background:linear-gradient(160deg,#5454d4,#4338ca);cursor:pointer;
+    box-shadow:0 8px 20px rgba(67,56,202,.30)}
+  .btn:disabled{opacity:.55;cursor:default;box-shadow:none}
+  .success{text-align:center;padding:10px 0 4px}
+  .tick{width:68px;height:68px;margin:6px auto 16px;border-radius:50%;background:#e7f6ec;color:#0f6b3a;
+    display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800}
+  .success h1{margin-bottom:8px}
+  .hidden{display:none!important}
+  .foot{margin-top:18px;text-align:center;font-size:12.5px;color:#8a8db0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>TallyKhata</div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langBn" class="on">বাংলা</button>
+      <button type="button" id="langEn">English</button>
+    </div>
+  </div>
+
+  <section id="formBox">
+    <h1 id="title"></h1>
+    <p class="note" id="note"></p>
+    <div id="phoneRow" class="hidden">
+      <label for="phone" id="phoneLabel"></label>
+      <input type="tel" id="phone" inputmode="numeric" autocomplete="username" value="">
+    </div>
+    <label for="pass1" id="pass1Label"></label>
+    <div class="pass-wrap">
+      <input type="password" id="pass1" autocomplete="new-password" value="">
+      <button type="button" class="eye" data-eye="pass1" aria-label="Show password">👁</button>
+    </div>
+    <label for="pass2" id="pass2Label"></label>
+    <div class="pass-wrap">
+      <input type="password" id="pass2" autocomplete="new-password" value="">
+      <button type="button" class="eye" data-eye="pass2" aria-label="Show password">👁</button>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <button type="button" class="btn" id="submit"></button>
+  </section>
+
+  <section id="doneBox" class="success hidden">
+    <div class="tick" aria-hidden="true">✓</div>
+    <h1 id="doneTitle"></h1>
+    <p class="note" id="doneNote"></p>
+  </section>
+
+  <div class="foot">TallyKhata · SALAM TRADERS</div>
+</main>
+<script>
+(function(){
+  "use strict";
+  var SB_URL = "https://rjeypesjrhiakmhdeeld.supabase.co";
+  /* Supabase anon (public client) key — same publishable key the app
+     ships with; row-level security protects the data server-side. */
+  var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqZXlwZXNqcmhpYWttaGRlZWxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NjEzMDgsImV4cCI6MjExMjIzNzMwOH0._x0QtLIBWCNGJPmbpsQZnmjISyR4X6vKHoKCx8nek1Q";
+
+  var STR = {
+    bn: {
+      title: "নতুন পাসওয়ার্ড বসান",
+      note: "আপনার TallyKhata অ্যাকাউন্টের জন্য নতুন পাসওয়ার্ড দিন। তারপর অ্যাপে এই পাসওয়ার্ড দিয়ে লগইন করুন।",
+      phone: "মোবাইল নম্বর",
+      phoneNote: "এই ইমেইলে একাধিক অ্যাকাউন্ট আছে — কোন মোবাইল নম্বরের পাসওয়ার্ড বদলাবেন, সেটি দিন।",
+      pass1: "নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)",
+      pass2: "নতুন পাসওয়ার্ড আবার লিখুন",
+      submit: "পাসওয়ার্ড বদলাই",
+      sending: "অপেক্ষা করুন…",
+      short: "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
+      mismatchPass: "দুটি পাসওয়ার্ড মেলেনি — আবার লিখুন।",
+      badPhone: "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।",
+      expired: "লিংকটির মেয়াদ শেষ বা লিংকটি ঠিক নয়। অ্যাপ থেকে আবার পাসওয়ার্ড ভুলে গেছি চাপ দিয়ে নতুন লিংক পাঠান।",
+      noRecovery: "এই ইমেইলের সঙ্গে কোনো TallyKhata অ্যাকাউন্ট পাওয়া যায়নি।",
+      mismatch: "এই ইমেইল এই মোবাইল নম্বরের অ্যাকাউন্টের রিকভারি ইমেইল নয়।",
+      fail: "পাসওয়ার্ড বদলানো যায়নি — নেট দেখে আবার চেষ্টা করুন।",
+      doneTitle: "পাসওয়ার্ড বদলে গেছে ✓",
+      doneNote: "এবার অ্যাপে লগইন করুন — নতুন পাসওয়ার্ডটি ব্যবহার করুন।"
+    },
+    en: {
+      title: "Set a new password",
+      note: "Choose a new password for your TallyKhata account, then log in in the app with it.",
+      phone: "Mobile number",
+      phoneNote: "More than one account uses this email — enter the mobile number whose password you want to change.",
+      pass1: "New password (at least 6 characters)",
+      pass2: "Type the new password again",
+      submit: "Change password",
+      sending: "Please wait…",
+      short: "Password must be at least 6 characters.",
+      mismatchPass: "The two passwords do not match — please type them again.",
+      badPhone: "Enter a valid 11-digit mobile number (starting 01).",
+      expired: "This link has expired or is not valid. In the app, tap Forgot password again to send a new link.",
+      noRecovery: "No TallyKhata account was found for this email.",
+      mismatch: "This email is not the recovery email for that mobile number's account.",
+      fail: "The password could not be changed — check your connection and try again.",
+      doneTitle: "Password changed ✓",
+      doneNote: "Now log in in the app — use your new password."
+    }
+  };
+  var lang = "bn";
+  function T(k){ return STR[lang][k]; }
+  function $(id){ return document.getElementById(id); }
+
+  /* The emailed link lands here with the session in the URL hash:
+     #access_token=...&type=magiclink (or an error). Read it, then
+     scrub it from the address bar. */
+  var hash = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+  var token = hash.get("access_token") || "";
+  var linkError = hash.get("error_description") || hash.get("error") || "";
+  if (location.hash) {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  }
+
+  function render(){
+    document.documentElement.lang = lang;
+    $("langBn").className = lang === "bn" ? "on" : "";
+    $("langEn").className = lang === "en" ? "on" : "";
+    $("title").textContent = T("title");
+    if (!$("phoneRow").classList.contains("hidden")) $("note").textContent = T("phoneNote");
+    else $("note").textContent = T("note");
+    $("phoneLabel").textContent = T("phone");
+    $("pass1Label").textContent = T("pass1");
+    $("pass2Label").textContent = T("pass2");
+    if (!$("submit").disabled) $("submit").textContent = T("submit");
+    $("doneTitle").textContent = T("doneTitle");
+    $("doneNote").textContent = T("doneNote");
+    document.title = "TallyKhata — " + T("title");
+  }
+  $("langBn").onclick = function(){ lang = "bn"; render(); };
+  $("langEn").onclick = function(){ lang = "en"; render(); };
+
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("[data-eye]") : null;
+    if (!b) return;
+    var inp = $(b.getAttribute("data-eye"));
+    inp.type = inp.type === "password" ? "text" : "password";
+    inp.focus();
+  });
+
+  function showErr(msg){
+    var e = $("err");
+    e.textContent = msg;
+    e.classList.add("show");
+  }
+  function clearErr(){ $("err").classList.remove("show"); }
+
+  render();
+  if (!token || linkError) showErr(T("expired"));
+
+  $("submit").onclick = function(){
+    clearErr();
+    if (!token) { showErr(T("expired")); return; }
+    var p1 = $("pass1").value || "", p2 = $("pass2").value || "";
+    if (p1.length < 6) { showErr(T("short")); return; }
+    if (p1 !== p2) { showErr(T("mismatchPass")); return; }
+    var phone = ($("phone").value || "").replace(/[^0-9]/g, "");
+    var needPhone = !$("phoneRow").classList.contains("hidden");
+    if (needPhone && !/^01[0-9]{9}$/.test(phone)) { showErr(T("badPhone")); return; }
+    var btn = $("submit");
+    btn.disabled = true;
+    btn.textContent = T("sending");
+    var body = { action: "resetWithRecoveryToken", newPassword: p1 };
+    if (needPhone) body.phone = phone;
+    fetch(SB_URL + "/functions/v1/khata-signup", {
+      method: "POST",
+      headers: {
+        "apikey": SB_ANON,
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    }).then(function(res){
+      return res.text().then(function(t){
+        var d = {};
+        try { d = t ? JSON.parse(t) : {}; } catch (e) {}
+        if (res.ok) {
+          $("formBox").classList.add("hidden");
+          $("doneBox").classList.remove("hidden");
+          render();
+          return;
+        }
+        btn.disabled = false;
+        btn.textContent = T("submit");
+        if (d.code === "multiple_accounts") {
+          $("phoneRow").classList.remove("hidden");
+          render();
+          $("phone").focus();
+        } else if (d.code === "invalid_session" || res.status === 401) showErr(T("expired"));
+        else if (d.code === "no_recovery") showErr(T("noRecovery"));
+        else if (d.code === "recovery_mismatch") showErr(T("mismatch"));
+        else if (d.code === "short_password") showErr(T("short"));
+        else showErr(T("fail"));
+      });
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = T("submit");
+      showErr(T("fail"));
+    });
+  };
+})();
+</script>
+</body>
+</html>

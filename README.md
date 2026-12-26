@@ -10,6 +10,7 @@ TallyKhata একটি স্বতন্ত্র Android অ্যাপ — 
 - **ক্যাশবক্স** — আজকের বেচা, বর্তমান ক্যাশ, আজ পেলাম / দিলাম, ক্যাটাগরি অনুযায়ী ক্যাশ ঢুকেছে / বেরিয়েছে, ক্যাশ মিলাই।
 - **সিঙ্ক** — নিজের মোবাইল নম্বর দিয়ে অ্যাকাউন্ট খুলে লগইন করলে হিসাব ক্লাউডে সিঙ্ক থাকে; ডেটা হারানোর ভয় থাকে না। একই অ্যাকাউন্টে লগইন করলে আগের হিসাব ফিরে আসে।
 - **PIN** — অ্যাপে ঐচ্ছিক PIN লক; অ্যাকাউন্টের পাসওয়ার্ড দিয়ে PIN রিসেট করা যায়।
+- **পাসওয়ার্ড রিকভারি** — পাসওয়ার্ড ভুলে গেলে রিকভারি ইমেইলে লিংক যাবে; লিংকে চাপ দিয়ে নতুন পাসওয়ার্ড বসিয়ে অ্যাপে লগইন করুন। রিকভারি ইমেইল ফাঁকা রাখলে লিংক সাইনআপের ইমেইলে যাবে।
 - **লগআউট** — Settings-এর একদম উপরে অ্যাকাউন্ট কার্ডে বড় লগআউট বোতাম; লগআউটে ফোনের হিসাব মুছে না, শুধু সিঙ্ক বন্ধ থাকে।
 - **রিপোর্ট** — ব্যক্তির হিসাবের রিপোর্ট ও ক্যাশ রিপোর্ট শেয়ার / এক্সপোর্ট করা যায়।
 - বাংলা ও English — দুই ভাষাতেই ব্যবহার করা যায় (Settings থেকে বেছে নিন)।
@@ -19,17 +20,17 @@ TallyKhata একটি স্বতন্ত্র Android অ্যাপ — 
 সর্বশেষ সংস্করণ ডাউনলোড করুন:
 
 - **সব রিলিজ:** https://github.com/asadujjamanscm-art/tallykhata/releases/latest
-- **v1.2 সরাসরি APK:** https://github.com/asadujjamanscm-art/tallykhata/releases/download/v1.2/tallykhata-v1.2.apk
+- **v1.3 সরাসরি APK:** https://github.com/asadujjamanscm-art/tallykhata/releases/download/v1.3/tallykhata-v1.3.apk
 
 | ফাইল | আকার | SHA-256 |
 | --- | --- | --- |
-| `tallykhata-v1.2.apk` | 4,759,900 bytes (প্রায় 4.5 MB) | `3ad6d5e13781b69f7a496ee891ae3679a6846c9faae9fe813dfead3104eead8a` |
+| `tallykhata-v1.3.apk` | 4,759,900 bytes (প্রায় 4.5 MB) | `28c1ce5d0ee9c37cd516a411ada135829d0979da894ccacd89f592940aedc960` |
 
-প্যাকেজ: `com.salamtraders.tallykhata` · সংস্করণ 1.2 (versionCode 3)
+প্যাকেজ: `com.salamtraders.tallykhata` · সংস্করণ 1.3 (versionCode 4)
 
 ### ইনস্টল করার নিয়ম
 
-1. উপরের লিংক থেকে `tallykhata-v1.2.apk` ডাউনলোড করুন।
+1. উপরের লিংক থেকে `tallykhata-v1.3.apk` ডাউনলোড করুন।
 2. ডাউনলোড করা ফাইলে ট্যাপ করুন।
 3. Android "unknown apps" / অজানা অ্যাপ ইনস্টলের অনুমতি চাইলে, যে অ্যাপ দিয়ে ডাউনলোড করেছেন (যেমন Chrome বা Files) সেটির জন্য অনুমতি দিন (**Allow from this source**), তারপর আবার ইনস্টল করুন।
 4. ইনস্টল শেষ হলে TallyKhata খুলুন।
@@ -42,7 +43,7 @@ TallyKhata একটি স্বতন্ত্র Android অ্যাপ — 
 
 ### সোর্স কোড সম্পর্কে
 
-এই রিপোজিটরিতে অ্যাপের টেক্সট সোর্স আছে: `khata/index.html`, `theme.js`, `MainActivity.java`, `build_tallykhata.py`, `BUILD-NOTES.md` এবং `vendor/jspdf.umd.min.js`।
+এই রিপোজিটরিতে অ্যাপের টেক্সট সোর্স আছে: `khata/index.html`, `docs/recovery.html` (পাসওয়ার্ড রিকভারি পেজ), `theme.js`, `MainActivity.java`, `build_tallykhata.py`, `BUILD-NOTES.md` এবং `vendor/jspdf.umd.min.js`।
 
 - ফন্ট (Inter, Noto Sans Bengali, Great Vibes) বাইনারি ফাইল বলে এখানে রাখা হয়নি; এগুলো SIL Open Font License-এর অধীনে প্রকাশিত ফন্ট এবং APK-র ভেতরে আছে।
 - সোর্সে Supabase-এর **anon (public client) key** আছে — এটি অ্যাপের সঙ্গে প্রকাশ্যে যাওয়া স্বাভাবিক ক্লায়েন্ট key; ডেটার সুরক্ষা দেয় সার্ভারের row-level security। কোনো গোপন key, সাইনিং key বা পাসওয়ার্ড এই রিপোজিটরিতে নেই।
@@ -60,6 +61,7 @@ TallyKhata is a standalone Android app for everyday business bookkeeping — a t
 - **Cashbox** — today's sales, current cash, received / paid today, category-wise cash in and out, and cash reconciliation.
 - **Sync** — sign up with your own mobile number and your ledger syncs to the cloud, so data is not lost. Logging in with the same account restores your existing ledger.
 - **PIN** — optional PIN lock for the app; the PIN can be reset with your account password.
+- **Password recovery** — if you forget your password, a link is emailed to your recovery email; tap it to set a new password, then log in in the app. Leave the recovery email blank and the link goes to the email from signup.
 - **Log out** — a big Log out button on the account card at the top of Settings; logging out keeps the ledger on the phone and only pauses sync.
 - **Reports** — person ledger reports and cash reports can be shared and exported.
 - Available in Bangla and English (choose in Settings).
@@ -69,17 +71,17 @@ TallyKhata is a standalone Android app for everyday business bookkeeping — a t
 Get the latest release:
 
 - **All releases:** https://github.com/asadujjamanscm-art/tallykhata/releases/latest
-- **v1.2 direct APK:** https://github.com/asadujjamanscm-art/tallykhata/releases/download/v1.2/tallykhata-v1.2.apk
+- **v1.3 direct APK:** https://github.com/asadujjamanscm-art/tallykhata/releases/download/v1.3/tallykhata-v1.3.apk
 
 | File | Size | SHA-256 |
 | --- | --- | --- |
-| `tallykhata-v1.2.apk` | 4,759,900 bytes (about 4.5 MB) | `3ad6d5e13781b69f7a496ee891ae3679a6846c9faae9fe813dfead3104eead8a` |
+| `tallykhata-v1.3.apk` | 4,759,900 bytes (about 4.5 MB) | `28c1ce5d0ee9c37cd516a411ada135829d0979da894ccacd89f592940aedc960` |
 
-Package: `com.salamtraders.tallykhata` · Version 1.2 (versionCode 3)
+Package: `com.salamtraders.tallykhata` · Version 1.3 (versionCode 4)
 
 ### How to install
 
-1. Download `tallykhata-v1.2.apk` from the link above.
+1. Download `tallykhata-v1.3.apk` from the link above.
 2. Tap the downloaded file.
 3. If Android asks about installing unknown apps, allow it for the app you downloaded with (for example Chrome or Files) — **Allow from this source** — then install again.
 4. Open TallyKhata when installation finishes.
@@ -92,7 +94,7 @@ Package: `com.salamtraders.tallykhata` · Version 1.2 (versionCode 3)
 
 ### About the source code
 
-This repository contains the app's text source: `khata/index.html`, `theme.js`, `MainActivity.java`, `build_tallykhata.py`, `BUILD-NOTES.md`, and `vendor/jspdf.umd.min.js`.
+This repository contains the app's text source: `khata/index.html`, `docs/recovery.html` (the password recovery page), `theme.js`, `MainActivity.java`, `build_tallykhata.py`, `BUILD-NOTES.md`, and `vendor/jspdf.umd.min.js`.
 
 - The fonts (Inter, Noto Sans Bengali, Great Vibes) are binary files, so they are not stored here; they are SIL Open Font License fonts and are included inside the APK.
 - The source contains the Supabase **anon (public client) key** — the normal publishable client key that ships with the app; data protection comes from row-level security on the server. No secret keys, signing keys, or passwords are in this repository.

@@ -1232,7 +1232,7 @@ var KH_STR={
   report:['রিপোর্ট','Report'],edit:['এডিট','Edit'],del:['ডিলিট','Delete'],
   archive:['আর্কাইভ করি','Archive'],unarchive:['আর্কাইভ থেকে ফিরিয়ে আনি','Restore from archive'],
   archived:['আর্কাইভ করা','Archived'],confirm:['নিশ্চিত','Confirm'],
-  cancel:['বাতিল','Cancel'],noStay:['না, থাক','No, keep it'],
+  cancel:['বাতিল','Cancel'],noStay:['না, থাক','No, keep it'],ok:['ঠিক আছে','OK'],
   search:['খোঁজ','Search'],filter:['ফিল্টার','Filter'],
   customer:['কাস্টমার','Customer'],supplier:['সাপ্লায়ার','Supplier'],
   customers:['কাস্টমার','Customers'],suppliers:['সাপ্লায়ার','Suppliers'],
@@ -1484,6 +1484,11 @@ var KH_STR={
   syncing:['সিঙ্ক হচ্ছে…','Syncing…'],syncNotLogged:['সিঙ্ক চালু নেই','Sync off'],
   syncDone:['সিঙ্ক হয়ে গেছে ✓','Synced ✓'],syncFail:['সিঙ্ক হয়নি, পরে আবার চেষ্টা হবে।','Sync failed, will retry later.'],
   syncBadPhone:['সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।','Enter a valid 11-digit mobile number (starting 01).'],
+  syncBadEmail:['সঠিক রিকভারি ইমেইল দিন, অথবা ফাঁকা রাখুন — লিংক সাইনআপের ইমেইলে যাবে।','Enter a valid recovery email, or leave it blank — the link will go to the email from signup.'],
+  syncNoRecovery:['এই অ্যাকাউন্টে রিকভারি ইমেইল নেই — পাসওয়ার্ড ফেরত পাওয়ার উপায় নেই।','This account has no recovery email — the password cannot be recovered.'],
+  syncRecoveryMismatch:['এই ইমেইল এই অ্যাকাউন্টের রিকভারি ইমেইল নয়। ফাঁকা রেখে আবার চেষ্টা করুন — লিংক সাইনআপের ইমেইলে যাবে।','This email is not the recovery email for this account. Leave it blank and try again — the link will go to the email from signup.'],
+  syncRateLimited:['অনেকবার লিংক পাঠানো হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।','Too many links sent — please try again later.'],
+  syncBadCode:['কোডটি মেলেনি বা মেয়াদ শেষ — আবার কোড পাঠিয়ে চেষ্টা করুন।','The code did not match or has expired — send a new code and try again.'],
   syncShortPass:['পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।','Password must be at least 6 characters.'],
   syncExists:['এই নম্বরে আগেই সাইনআপ করা আছে — লগইন করুন।','This number is already signed up — please log in.'],
   syncWrong:['নম্বর বা পাসওয়ার্ড মেলেনি।','Number or password did not match.'],
@@ -1492,15 +1497,16 @@ var KH_STR={
   forgotPin:['PIN ভুলে গেছি','Forgot PIN'],
   pinRecoverNote:['সাইনআপের পাসওয়ার্ড দিলে নতুন PIN বসাতে পারবেন।','Enter your account password to set a new PIN.'],
   pinRecoverNoLogin:['PIN ফেরত পেতে আগে সেটিংস থেকে সিঙ্ক অ্যাকাউন্টে লগইন করুন।','Log in to the sync account in Settings first to recover the PIN.'],
-  otpSent:['রিকভারি ইমেইলে কোড পাঠানো হয়েছে — কোডটি এখানে বসান।','A code was sent to the recovery email — enter the code here.'],
-  forgotNote:['রিকভারি ইমেইলে একটি কোড যাবে — কোডটি এখানে বসিয়ে নতুন পাসওয়ার্ড দিন।','A code will arrive by email — enter the code here and set a new password.'],
+  otpSent:['রিকভারি ইমেইলে লিংক পাঠানো হয়েছে।','A link was sent to the recovery email.'],
+  linkSent:['ইমেইলে লিংক পাঠানো হয়েছে — লিংকে চাপ দিয়ে নতুন পাসওয়ার্ড বসান, তারপর অ্যাপে লগইন করুন।','A link was sent by email — tap the link, set a new password, then log in in the app.'],
+  forgotNote:['ইমেইলে লিংক যাবে, চাপ দিয়ে নতুন পাসওয়ার্ড বসান। রিকভারি ইমেইল ফাঁকা রাখলে লিংক সাইনআপের সময় দেওয়া ইমেইলে যাবে।','A link will arrive by email — tap it to set a new password. Leave the recovery email blank and the link goes to the email from signup.'],
   accountTitle:['অ্যাকাউন্ট','Account'],
   logoutQ:['লগআউট করবেন?','Log out?'],
   logoutNote:['এই ফোনের হিসাব ফোনেই থাকবে — কিছুই মুছবে না। লগআউট থাকলে ক্লাউড সিঙ্ক বন্ধ থাকবে। যেকোনো সময় আবার লগইন করা যাবে।','Your accounts stay on this phone — nothing will be deleted. Cloud sync pauses while logged out. You can log in again anytime.'],
   logoutDone:['লগআউট হয়ে গেছে ✓','Logged out ✓'],
   otpCode:['ইমেইলের কোড','Email code'],newPass:['নতুন পাসওয়ার্ড','New password'],
   passResetDone:['পাসওয়ার্ড বদলে গেছে — এখন লগইন করুন।','Password changed — please log in now.'],
-  sendCode:['কোড পাঠাই','Send code'],resetPassBtn:['পাসওয়ার্ড বদলাই','Change password'],
+  sendCode:['লিংক পাঠাই','Send link'],resetPassBtn:['পাসওয়ার্ড বদলাই','Change password'],
   freshStart:['নতুন করে শুরু করি','Start fresh'],
   freshStartNote:['সব হিসাব মুছে টোটাল ০ থেকে নতুন সাইনআপের মতো শুরু হবে। ফোনের আর ক্লাউডের পুরোনো হিসাব ফেরত পাওয়া যাবে না।','All accounts will be wiped and totals start from 0, like a fresh signup. Old phone and cloud data cannot be recovered.'],
   freshStartQ:['সত্যিই সব মুছে নতুন করে শুরু করবেন?','Really wipe everything and start fresh?'],
@@ -3310,18 +3316,20 @@ function syncPanelHtml(){
     '<button type="button" class="act-btn" id="syncLoginBtn">'+T('syncLogin')+'</button></div>'+
     '<div class="actions"><button type="button" class="act-btn" id="forgotPassBtn">'+T('forgotPass')+'</button></div>';
 }
-function syncFormValues(){
+function khValidEmail(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);}
+function syncFormValues(forSignup){
   var phone=($('syncPhone').value||'').replace(/[^0-9]/g,'');
   var pass=$('syncPass').value||'';
   var rec=($('syncRecovery').value||'').trim();
   if(!/^01[0-9]{9}$/.test(phone)){showErr('syncErr',T('syncBadPhone'));return null;}
   if(pass.length<6){showErr('syncErr',T('syncShortPass'));return null;}
+  if(forSignup&&rec&&!khValidEmail(rec)){showErr('syncErr',T('syncBadEmail'));return null;}
   return {phone:phone,pass:pass,rec:rec};
 }
 function wireSyncPanel(){
   var su=$('syncSignupBtn'),li=$('syncLoginBtn');
   if(su)su.onclick=function(){
-    var v=syncFormValues();if(!v)return;
+    var v=syncFormValues(true);if(!v)return;
     su.disabled=true;
     syncSignup(v.phone,v.pass,v.rec).then(function(){
       toast(T('syncDone'));renderSettings();
@@ -3348,6 +3356,22 @@ function wireSyncPanel(){
   var lo=$('syncLogoutBtn');
   if(lo)lo.onclick=openLogoutSheet;
 }
+/* Password recovery (v2.59/v1.3, link-based): the recovery email
+   is OPTIONAL. Blank = the server sends a recovery LINK to the
+   email registered at signup (only a masked hint comes back). A
+   typed email must match the registered one. The link opens the
+   TallyKhata recovery page, where the new password is set; there
+   is no code to type in the app. */
+function recoveryErrText(err){
+  var code=err&&err.data&&err.data.code;
+  if(code==='no_recovery')return T('syncNoRecovery');
+  if(code==='recovery_mismatch')return T('syncRecoveryMismatch');
+  if(code==='invalid_email')return T('syncBadEmail');
+  if(code==='invalid_phone')return T('syncBadPhone');
+  if(code==='rate_limited'||(err&&err.status===429))return T('syncRateLimited');
+  if(code==='otp_failed')return T('syncFail');
+  return !navigator.onLine?T('syncNetFail'):((err&&err.message)||T('syncFail'));
+}
 function openForgotPassSheet(onDone){
   openSheet('<div class="sheet-title">'+T('forgotPass')+'</div>'+
     '<div class="note">'+T('forgotNote')+'</div>'+
@@ -3362,40 +3386,22 @@ function openForgotPassSheet(onDone){
   $('fpSend').onclick=function(){
     var phone=($('fpPhone').value||'').replace(/[^0-9]/g,'');
     var email=($('fpEmail').value||'').trim().toLowerCase();
-    if(!/^01[0-9]{9}$/.test(phone)||!email){showErr('fpErr',T('syncBadPhone'));return;}
+    if(!/^01[0-9]{9}$/.test(phone)){showErr('fpErr',T('syncBadPhone'));return;}
+    if(email&&!khValidEmail(email)){showErr('fpErr',T('syncBadEmail'));return;}
     $('fpSend').disabled=true;
-    sbFetch('/auth/v1/otp',{body:{email:email,create_user:true,options:{email_redirect_to:'https://github.com/asadujjamanscm-art/tallykhata'}}}).then(function(){
-      toast(T('otpSent'));
+    sbFetch('/functions/v1/khata-signup',
+      {body:{action:'requestRecovery',phone:phone,email:email}}).then(function(d){
+      var masked=(d&&d.maskedEmail)?' ('+esc(d.maskedEmail)+')':'';
       openSheet('<div class="sheet-title">'+T('forgotPass')+'</div>'+
-        '<div class="note">'+T('otpSent')+'</div>'+
-        '<label for="fpCode">'+T('otpCode')+'</label>'+
-        '<input type="text" id="fpCode" inputmode="numeric" autocomplete="one-time-code" value="">'+
-        passFieldHtml('fpNew','newPass','new-password')+
-        '<div class="err" id="fpErr2"></div>'+
-        '<div class="actions"><button type="button" class="act-btn" id="fpNo2">'+T('cancel')+'</button>'+
-        '<button type="button" class="act-btn primary" id="fpReset">'+T('resetPassBtn')+'</button></div>');
-      $('fpNo2').onclick=closeSheet;
-      $('fpReset').onclick=function(){
-        var code=($('fpCode').value||'').trim();
-        var np=$('fpNew').value||'';
-        if(np.length<6){showErr('fpErr2',T('syncShortPass'));return;}
-        $('fpReset').disabled=true;
-        sbFetch('/auth/v1/verify',{body:{type:'email',email:email,token:code}})
-        .then(function(d){
-          return sbFetch('/functions/v1/khata-signup',{
-            token:d.access_token,
-            body:{action:'resetPassword',phone:phone,newPassword:np}});
-        }).then(function(){
-          closeSheet();toast(T('passResetDone'));
-          if(onDone)onDone();else renderSettings();
-        }).catch(function(err){
-          $('fpReset').disabled=false;
-          showErr('fpErr2',err.message||T('syncFail'));
-        });
+        '<div class="note">'+T('linkSent')+masked+'</div>'+
+        '<div class="actions"><button type="button" class="act-btn primary" id="fpDone">'+T('ok')+'</button></div>');
+      $('fpDone').onclick=function(){
+        closeSheet();
+        if(onDone)onDone();else renderSettings();
       };
     }).catch(function(err){
       $('fpSend').disabled=false;
-      showErr('fpErr',!navigator.onLine?T('syncNetFail'):(err.message||T('syncFail')));
+      showErr('fpErr',recoveryErrText(err));
     });
   };
 }

@@ -147,3 +147,22 @@ so circle masking does not clip it. APK `tallykhata-v1.2.apk`,
 same pinned certificate, apksigner v2+v3 verifies, zipalign pass.
 Entry diff vs v1.1: AndroidManifest.xml, khata asset, launcher icons
 and splash images only.
+
+## v1.3 (versionCode 4)
+
+Derived from Business Tools v2.59 (vc71) the same way. Changes vs
+v1.2: password recovery fixed and redesigned link-based. Root cause
+of the old bug: a blank (optional) recovery email wrongly showed
+the bad-mobile-number error. Now mobile and email errors are
+separate; blank email sends a recovery LINK to the email registered
+at signup (server lookup in the `khata-signup` edge function, only a
+masked hint returned, typed email must match the registered one,
+clear BN+EN errors for invalid email / no recovery email /
+mismatch / rate limit). The link opens `docs/recovery.html` (GitHub
+Pages), which reads the token from the URL hash and sets the new
+password through the edge function (`resetWithRecoveryToken`), then
+says to log in in the app. No code to type. APK
+`tallykhata-v1.3.apk`, 4,759,900 bytes, SHA-256
+`28c1ce5d0ee9c37cd516a411ada135829d0979da894ccacd89f592940aedc960`,
+same pinned certificate, apksigner v2+v3 verifies, zipalign pass.
+Entry diff vs v1.2: AndroidManifest.xml and khata asset only.
