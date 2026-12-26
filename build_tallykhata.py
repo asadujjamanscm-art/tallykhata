@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build standalone TallyKhata APK by deriving it from Business Tools v2.59.
+"""Build standalone TallyKhata APK by deriving it from Business Tools v2.60.
 
 Manual packaging (Gradle daemon is blocked in this environment): every dex,
 native library and resource entry is carried over byte-identical from the
@@ -9,9 +9,9 @@ zipaligned and signed with the real apksigner + pinned keystore
 is ever hand-rolled. Keystore passwords come from the environment
 (KS_PASS / KEY_PASS / KEY_ALIAS), never from this file.
 
-Deliberate changes vs business-tools-v2.59.apk:
+Deliberate changes vs business-tools-v2.60.apk:
   * AndroidManifest.xml (binary): package -> com.salamtraders.tallykhata,
-    versionCode 71 -> 4, versionName 2.59 -> 1.3, FileProvider/startup/
+    versionCode 72 -> 5, versionName 2.60 -> 1.4, FileProvider/startup/
     dynamic-receiver authorities re-based to the new package,
     MANAGE_EXTERNAL_STORAGE permission removed (khata does not use
     Downloads auto-detect; exports go through MediaStore), debuggable
@@ -46,10 +46,10 @@ import zipfile
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC_APK = os.path.join(ROOT, "business-tools-v2.59.apk")
+SRC_APK = os.path.join(ROOT, "business-tools-v2.60.apk")
 OUT_UNSIGNED = "/tmp/tallykhata-build/tallykhata-unsigned.apk"
 OUT_ALIGNED = "/tmp/tallykhata-build/tallykhata-aligned.apk"
-OUT_APK = os.path.join(ROOT, "tallykhata-v1.3.apk")
+OUT_APK = os.path.join(ROOT, "tallykhata-v1.4.apk")
 BT = os.path.expanduser("~/android-sdk/build-tools/35.0.0")
 JAVA_HOME = os.path.expanduser("~/jdk-21")
 ANDROID_JAR = os.path.expanduser("~/android-sdk/platforms/android-36/android.jar")
@@ -146,7 +146,7 @@ def patch_manifest(data):
             NEW_PKG + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
         OLD_PKG + ".fileprovider": NEW_PKG + ".fileprovider",
         OLD_PKG + ".androidx-startup": NEW_PKG + ".androidx-startup",
-        "2.59": "1.3",
+        "2.60": "1.4",
         # NOTE: OLD_PKG + ".MainActivity" intentionally NOT renamed:
         # that is the real class name inside classes10.dex.
     }
@@ -186,8 +186,8 @@ def patch_manifest(data):
                     continue
             if "versionCode" in attrs:
                 a, _, a_type, a_data = attrs["versionCode"]
-                assert a_type == 0x10 and a_data == 71, (a_type, a_data)
-                struct.pack_into("<I", chunk, a + 16, 4)
+                assert a_type == 0x10 and a_data == 72, (a_type, a_data)
+                struct.pack_into("<I", chunk, a + 16, 5)
                 patched["versionCode"] += 1
             if "debuggable" in attrs:
                 a, _, a_type, a_data = attrs["debuggable"]

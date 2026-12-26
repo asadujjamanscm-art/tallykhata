@@ -166,3 +166,30 @@ says to log in in the app. No code to type. APK
 `28c1ce5d0ee9c37cd516a411ada135829d0979da894ccacd89f592940aedc960`,
 same pinned certificate, apksigner v2+v3 verifies, zipalign pass.
 Entry diff vs v1.2: AndroidManifest.xml and khata asset only.
+
+## v1.4 (versionCode 5)
+
+Derived from Business Tools v2.60 (vc72) the same way. Changes vs
+v1.3: signup email verification. The recovery email is now REQUIRED
+at signup; a 6-digit code is emailed to it (Supabase custom SMTP via
+Mailjet) and the account is created only after the code is verified
+in the app (premium 6-box code entry, 60s resend cooldown, wrong /
+expired code errors BN+EN). Server side: `khata-signup` edge
+function v4 — `sendSignupCode` emails the code with no account
+created, `verifySignupCode` proves the code and only then creates
+the account with `recovery_email_verified: true`; the legacy
+unverified `signup` action is refused (`email_not_verified`), so
+older builds can no longer create unverified accounts (existing
+accounts and login are unchanged). Logged-in users can also change
+their recovery email in Settings, with the same code verification
+(`sendRecoveryChangeCode` / `updateRecoveryEmail`, session token
+must match the account). APK `tallykhata-v1.4.apk`, 4,759,900 bytes,
+SHA-256
+`643c9223bd020183b6f10c5bb59451e4c5fd7a2f3820fd982ebbfd65d31c0d6f`,
+same pinned certificate, apksigner v2+v3 verifies, zipalign pass.
+Entry diff vs v1.3: AndroidManifest.xml and khata asset only.
+Tests: 465 khata checks, 0 failures; edge-function mock 13/13;
+live edge test (throwaway number, example.com email): legacy signup
+refused, invalid email rejected, code sent, wrong code rejected,
+no khata account created, test OTP user deleted and verified gone.
+Correct-code delivery to a real inbox still needs an on-device test.

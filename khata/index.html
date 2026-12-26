@@ -343,6 +343,8 @@
   @keyframes pinShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}
     30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
   .pin-boxes.shake{animation:pinShake .45s}
+  .pin-boxes.code-boxes{gap:8px}
+  .pin-boxes.code-boxes input.pin-digit{width:46px;height:58px;min-height:58px;font-size:26px}
   .pin-actions{display:flex;gap:10px;margin-top:20px}
   .pin-actions .act-btn{border-radius:999px;padding:15px 10px}
   .pin-actions .act-btn:disabled{background:#f3e2e1;border-color:transparent;color:#8a6d6b;opacity:1;box-shadow:none}
@@ -1475,8 +1477,9 @@ var KH_STR={
   syncTitle:['ক্লাউড সিঙ্ক (Supabase)','Cloud sync (Supabase)'],
   syncNote:['আলাদা মোবাইল নম্বর দিয়ে সাইনআপ করলে খাতা-ক্যাশবক্সের হিসাব ক্লাউডে থাকবে — ফোন হারালেও ডেটা হারাবে না। PIN আর NID কখনো ক্লাউডে যাবে না।','Sign up with your own mobile number and the Tally + Cashbox accounts stay in the cloud — no data loss if the phone is lost. PIN and NID never go to the cloud.'],
   syncPhone:['মোবাইল নম্বর','Mobile number'],syncPass:['পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)','Password (at least 6 characters)'],
-  syncRecovery:['রিকভারি ইমেইল (ঐচ্ছিক)','Recovery email (optional)'],
-  syncRecoveryWarn:['রিকভারি ইমেইল না দিলে পাসওয়ার্ড ভুলে গেলে ফেরত পাওয়ার উপায় থাকবে না।','Without a recovery email, a forgotten password cannot be recovered.'],
+  syncRecovery:['রিকভারি ইমেইল','Recovery email'],
+  syncRecoveryOpt:['রিকভারি ইমেইল (ঐচ্ছিক)','Recovery email (optional)'],
+  syncRecoveryWarn:['সাইনআপের সময় ইমেইলে ৬ সংখ্যার কোড যাবে — কোড দিয়ে ইমেইল যাচাই না করলে সাইনআপ হবে না। এই ইমেইল দিয়েই পরে পাসওয়ার্ড ফেরত পাওয়া যাবে।','A 6-digit code will be sent to this email during signup — signup will not complete until the email is verified with the code. This email is also how a forgotten password is recovered later.'],
   syncSignup:['সাইনআপ করি','Sign up'],syncLogin:['লগইন করি','Log in'],syncLogout:['লগআউট','Log out'],
   syncNow:['এখনই সিঙ্ক করি','Sync now'],syncAs:['লগইন আছে: ','Logged in: '],
   syncedOk:['Synced ✓','Synced ✓'],syncPending:['সিঙ্ক বাকি আছে','Sync pending'],
@@ -1484,7 +1487,20 @@ var KH_STR={
   syncing:['সিঙ্ক হচ্ছে…','Syncing…'],syncNotLogged:['সিঙ্ক চালু নেই','Sync off'],
   syncDone:['সিঙ্ক হয়ে গেছে ✓','Synced ✓'],syncFail:['সিঙ্ক হয়নি, পরে আবার চেষ্টা হবে।','Sync failed, will retry later.'],
   syncBadPhone:['সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।','Enter a valid 11-digit mobile number (starting 01).'],
-  syncBadEmail:['সঠিক রিকভারি ইমেইল দিন, অথবা ফাঁকা রাখুন — লিংক সাইনআপের ইমেইলে যাবে।','Enter a valid recovery email, or leave it blank — the link will go to the email from signup.'],
+  syncBadEmail:['সঠিক রিকভারি ইমেইল দিন।','Enter a valid recovery email.'],
+  syncEmailReq:['সাইনআপের জন্য রিকভারি ইমেইল লাগবে — ইমেইল যাচাই ছাড়া সাইনআপ হবে না।','A recovery email is required for signup — signup cannot complete without email verification.'],
+  verifyEmailTitle:['ইমেইল যাচাই করুন','Verify your email'],
+  verifyEmailNote:['ইমেইলে ৬ সংখ্যার কোড পাঠানো হয়েছে। কোডটি লিখুন — মেয়াদ ১ ঘণ্টা।','A 6-digit code was sent by email. Enter the code — it is valid for 1 hour.'],
+  verifyBtn:['যাচাই করে সাইনআপ করি','Verify and sign up'],
+  resendCode:['আবার কোড পাঠাই','Resend code'],
+  codeSent:['কোড পাঠানো হয়েছে ✓','Code sent ✓'],
+  codeWrong:['কোডটি মেলেনি বা মেয়াদ শেষ — আবার চেষ্টা করুন, প্রয়োজনে নতুন কোড পাঠান।','The code did not match or has expired — try again, or send a new code.'],
+  signupDone:['সাইনআপ হয়ে গেছে ✓','Signed up ✓'],
+  changeRecovery:['রিকভারি ইমেইল বদলাই','Change recovery email'],
+  changeRecoveryNote:['নতুন ইমেইলে ৬ সংখ্যার কোড যাবে — যাচাই হলেই রিকভারি ইমেইল বদলাবে।','A 6-digit code will go to the new email — the recovery email changes only after verification.'],
+  recoveryChanged:['রিকভারি ইমেইল বদলে গেছে ✓','Recovery email changed ✓'],
+  sendCodeBtn:['কোড পাঠাই','Send code'],
+  verifyChangeBtn:['যাচাই করে বদলাই','Verify and change'],
   syncNoRecovery:['এই অ্যাকাউন্টে রিকভারি ইমেইল নেই — পাসওয়ার্ড ফেরত পাওয়ার উপায় নেই।','This account has no recovery email — the password cannot be recovered.'],
   syncRecoveryMismatch:['এই ইমেইল এই অ্যাকাউন্টের রিকভারি ইমেইল নয়। ফাঁকা রেখে আবার চেষ্টা করুন — লিংক সাইনআপের ইমেইলে যাবে।','This email is not the recovery email for this account. Leave it blank and try again — the link will go to the email from signup.'],
   syncRateLimited:['অনেকবার লিংক পাঠানো হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।','Too many links sent — please try again later.'],
@@ -3155,13 +3171,130 @@ function syncLogin(phone,password){
     return syncNow(false);
   });
 }
-function syncSignup(phone,password,recoveryEmail){
+/* Signup email verification (v2.60/v1.4): the recovery email is
+   REQUIRED and must be verified with a 6-digit emailed code BEFORE
+   the account is created. sendSignupCode emails the code (no
+   account yet); verifySignupCode proves the code server-side and
+   only then creates the account with that verified recovery email.
+   The legacy unverified 'signup' action is refused by the server. */
+function syncSendSignupCode(phone,email){
   return sbFetch('/functions/v1/khata-signup',
-    {body:{action:'signup',phone:phone,password:password,recoveryEmail:recoveryEmail||''}})
+    {body:{action:'sendSignupCode',phone:phone,email:email}});
+}
+function syncSignup(phone,password,recoveryEmail,code){
+  return sbFetch('/functions/v1/khata-signup',
+    {body:{action:'verifySignupCode',phone:phone,password:password,
+      email:recoveryEmail,code:code}})
     .then(function(){
       if(state&&!state.hisabStartDate)
         return commit(function(next){next.hisabStartDate=todayIso();});
     }).then(function(){return syncLogin(phone,password);});
+}
+/* 6-digit email code boxes, same premium style as the PIN boxes
+   (auto-advance, paste spreads, backspace steps back, shake). */
+function codeBoxesHtml(prefix){
+  var boxes='';
+  for(var i=0;i<6;i++)
+    boxes+='<input type="text" class="pin-digit" id="'+prefix+i+'" inputmode="numeric" '+
+      'pattern="[0-9]*" maxlength="1" autocomplete="'+(i===0?'one-time-code':'off')+
+      '" aria-label="'+T('otpCode')+' '+(i+1)+'">';
+  return '<div class="pin-boxes code-boxes" id="'+prefix+'Boxes">'+boxes+'</div>';
+}
+function getCode(prefix){
+  var out='';
+  for(var i=0;i<6;i++){var el=$(prefix+i);out+=el?el.value:'';}
+  return out;
+}
+function clearCode(prefix){
+  for(var i=0;i<6;i++){var el=$(prefix+i);
+    if(el){el.value='';el.classList.remove('filled');}}
+  var f=$(prefix+'0');if(f&&f.focus)f.focus();
+}
+function shakeCode(prefix){
+  var box=$(prefix+'Boxes');
+  if(box){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');}
+}
+function wireCodeBoxes(prefix,onChange){
+  for(var i=0;i<6;i++)(function(idx){
+    var el=$(prefix+idx);if(!el)return;
+    el.addEventListener('input',function(){
+      var v=el.value.replace(/[^0-9]/g,'');
+      if(v.length>1){
+        for(var j=0;j<6;j++){var b=$(prefix+j);
+          if(b){b.value=v.charAt(j)||'';b.classList.toggle('filled',!!b.value);}}
+        var nxt=$(prefix+Math.min(5,v.length));
+        if(nxt&&nxt.focus)nxt.focus();
+      }else{
+        el.value=v;el.classList.toggle('filled',!!v);
+        if(v&&idx<5){var n=$(prefix+(idx+1));if(n&&n.focus)n.focus();}
+      }
+      if(onChange)onChange(getCode(prefix));
+    });
+    el.addEventListener('keydown',function(ev){
+      if(ev.key==='Backspace'&&!el.value&&idx>0){
+        var prev=$(prefix+(idx-1));
+        if(prev){prev.value='';prev.classList.remove('filled');if(prev.focus)prev.focus();}
+        ev.preventDefault();
+        if(onChange)onChange(getCode(prefix));
+      }
+    });
+    el.addEventListener('focus',function(){if(el.select)el.select();});
+  })(i);
+  var f=$(prefix+'0');if(f&&f.focus)f.focus();
+}
+function signupErrText(err){
+  var code=err&&err.data&&err.data.code;
+  if(code==='invalid_email')return T('syncBadEmail');
+  if(code==='invalid_phone')return T('syncBadPhone');
+  if(code==='invalid_code')return T('codeWrong');
+  if(code==='rate_limited'||(err&&err.status===429))return T('syncRateLimited');
+  if(err&&err.status===409)return T('syncExists');
+  return !navigator.onLine?T('syncNetFail'):((err&&err.message)||T('syncFail'));
+}
+/* Code-entry sheet shared by signup verification and recovery-email
+   change. opts: title, note, email, confirmLabel, onResend()->Promise,
+   onVerify(code)->Promise. Resend has a 60s cooldown. */
+function openEmailCodeSheet(opts){
+  openSheet('<div class="pin-sheet"><div class="sheet-title">'+esc(opts.title)+'</div>'+
+    '<div class="note">'+esc(opts.note)+'<br><b>'+esc(opts.email)+'</b></div>'+
+    codeBoxesHtml('emCode')+
+    '<div class="err" id="emCodeErr"></div>'+
+    '<div class="actions"><button type="button" class="act-btn" id="emResend" disabled>'+
+    T('resendCode')+'</button></div>'+
+    '<div class="pin-actions"><button type="button" class="act-btn" id="emNo">'+T('cancel')+'</button>'+
+    '<button type="button" class="act-btn primary" id="emYes" disabled>'+
+    esc(opts.confirmLabel)+'</button></div></div>');
+  wireCodeBoxes('emCode',function(c){$('emYes').disabled=c.length!==6;});
+  var left=60,timer=null;
+  function tick(){
+    var b=$('emResend');if(!b){clearInterval(timer);return;}
+    if(left>0){b.disabled=true;b.textContent=T('resendCode')+' ('+khBn(left)+')';left--;}
+    else{b.disabled=false;b.textContent=T('resendCode');clearInterval(timer);}
+  }
+  tick();timer=setInterval(tick,1000);
+  $('emResend').onclick=function(){
+    $('emResend').disabled=true;
+    opts.onResend().then(function(){
+      toast(T('codeSent'));clearCode('emCode');
+      left=60;tick();timer=setInterval(tick,1000);
+    }).catch(function(err){
+      showErr('emCodeErr',signupErrText(err));
+      left=0;tick();
+    });
+  };
+  $('emNo').onclick=function(){clearInterval(timer);closeSheet();};
+  $('emYes').onclick=function(){
+    var code=getCode('emCode');
+    if(code.length!==6)return;
+    $('emYes').disabled=true;
+    opts.onVerify(code).then(function(){
+      clearInterval(timer);
+    }).catch(function(err){
+      shakeCode('emCode');clearCode('emCode');
+      $('emYes').disabled=true;
+      showErr('emCodeErr',signupErrText(err));
+    });
+  };
 }
 function syncLogout(){
   syncSession=null;syncSaveSession();setSyncStatus('off');
@@ -3302,6 +3435,7 @@ function syncPanelHtml(){
       (syncStatus==='synced'?T('syncedOk'):syncStatus==='offline'?T('syncOffline'):T('syncPending'))+'</div>'+
       '<div class="actions"><button type="button" class="act-btn primary" id="syncNowBtn">'+T('syncNow')+'</button>'+
       '<button type="button" class="act-btn danger" id="syncLogoutBtn">'+T('syncLogout')+'</button></div>'+
+      '<div class="actions"><button type="button" class="act-btn" id="changeRecoveryBtn">'+T('changeRecovery')+'</button></div>'+
       '<div class="err" id="syncErr"></div>';
   }
   return '<div class="note">'+T('syncNote')+'</div>'+
@@ -3323,20 +3457,67 @@ function syncFormValues(forSignup){
   var rec=($('syncRecovery').value||'').trim();
   if(!/^01[0-9]{9}$/.test(phone)){showErr('syncErr',T('syncBadPhone'));return null;}
   if(pass.length<6){showErr('syncErr',T('syncShortPass'));return null;}
-  if(forSignup&&rec&&!khValidEmail(rec)){showErr('syncErr',T('syncBadEmail'));return null;}
+  if(forSignup&&!rec){showErr('syncErr',T('syncEmailReq'));return null;}
+  if(forSignup&&!khValidEmail(rec)){showErr('syncErr',T('syncBadEmail'));return null;}
   return {phone:phone,pass:pass,rec:rec};
+}
+/* Change recovery email (logged in): new email must be verified
+   with an emailed code before it replaces the old one. */
+function openChangeRecoverySheet(){
+  if(!syncSession)return;
+  openSheet('<div class="sheet-title">'+T('changeRecovery')+'</div>'+
+    '<div class="note">'+T('changeRecoveryNote')+'</div>'+
+    '<label for="crEmail">'+T('syncRecovery')+'</label>'+
+    '<input type="email" id="crEmail" autocomplete="email" value="">'+
+    '<div class="err" id="crErr"></div>'+
+    '<div class="actions"><button type="button" class="act-btn" id="crNo">'+T('cancel')+'</button>'+
+    '<button type="button" class="act-btn primary" id="crSend">'+T('sendCodeBtn')+'</button></div>');
+  $('crNo').onclick=closeSheet;
+  $('crSend').onclick=function(){
+    var email=($('crEmail').value||'').trim().toLowerCase();
+    if(!khValidEmail(email)){showErr('crErr',T('syncBadEmail'));return;}
+    $('crSend').disabled=true;
+    var send=function(){
+      return sbFetch('/functions/v1/khata-signup',
+        {token:syncSession.access_token,
+         body:{action:'sendRecoveryChangeCode',phone:syncSession.phone,email:email}});
+    };
+    send().then(function(){
+      openEmailCodeSheet({title:T('verifyEmailTitle'),note:T('verifyEmailNote'),
+        email:email,confirmLabel:T('verifyChangeBtn'),
+        onResend:send,
+        onVerify:function(code){
+          return sbFetch('/functions/v1/khata-signup',
+            {token:syncSession.access_token,
+             body:{action:'updateRecoveryEmail',phone:syncSession.phone,
+               email:email,code:code}}).then(function(){
+            closeSheet();toast(T('recoveryChanged'));renderSettings();
+          });
+        }});
+    }).catch(function(err){
+      $('crSend').disabled=false;
+      showErr('crErr',signupErrText(err));
+    });
+  };
 }
 function wireSyncPanel(){
   var su=$('syncSignupBtn'),li=$('syncLoginBtn');
   if(su)su.onclick=function(){
     var v=syncFormValues(true);if(!v)return;
     su.disabled=true;
-    syncSignup(v.phone,v.pass,v.rec).then(function(){
-      toast(T('syncDone'));renderSettings();
+    syncSendSignupCode(v.phone,v.rec).then(function(){
+      su.disabled=false;
+      openEmailCodeSheet({title:T('verifyEmailTitle'),note:T('verifyEmailNote'),
+        email:v.rec,confirmLabel:T('verifyBtn'),
+        onResend:function(){return syncSendSignupCode(v.phone,v.rec);},
+        onVerify:function(code){
+          return syncSignup(v.phone,v.pass,v.rec,code).then(function(){
+            closeSheet();toast(T('signupDone'));renderSettings();
+          });
+        }});
     }).catch(function(err){
       su.disabled=false;
-      showErr('syncErr',err.status===409?T('syncExists')
-        :(!navigator.onLine?T('syncNetFail'):(err.message||T('syncFail'))));
+      showErr('syncErr',signupErrText(err));
     });
   };
   if(li)li.onclick=function(){
@@ -3355,6 +3536,8 @@ function wireSyncPanel(){
   if(sn)sn.onclick=function(){syncNow(true).then(function(){renderSettings();});};
   var lo=$('syncLogoutBtn');
   if(lo)lo.onclick=openLogoutSheet;
+  var cr=$('changeRecoveryBtn');
+  if(cr)cr.onclick=openChangeRecoverySheet;
 }
 /* Password recovery (v2.59/v1.3, link-based): the recovery email
    is OPTIONAL. Blank = the server sends a recovery LINK to the
@@ -3377,7 +3560,7 @@ function openForgotPassSheet(onDone){
     '<div class="note">'+T('forgotNote')+'</div>'+
     '<label for="fpPhone">'+T('syncPhone')+'</label>'+
     '<input type="tel" id="fpPhone" inputmode="numeric" value="">'+
-    '<label for="fpEmail">'+T('syncRecovery')+'</label>'+
+    '<label for="fpEmail">'+T('syncRecoveryOpt')+'</label>'+
     '<input type="email" id="fpEmail" value="">'+
     '<div class="err" id="fpErr"></div>'+
     '<div class="actions"><button type="button" class="act-btn" id="fpNo">'+T('cancel')+'</button>'+
