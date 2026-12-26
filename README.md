@@ -21,17 +21,17 @@ TallyKhata একটি স্বতন্ত্র Android অ্যাপ — 
 সর্বশেষ সংস্করণ ডাউনলোড করুন:
 
 - **সব রিলিজ:** https://github.com/asadujjamanscm-art/tallykhata/releases/latest
-- **v1.4 সরাসরি APK:** https://github.com/asadujjamanscm-art/tallykhata/releases/download/v1.4/tallykhata-v1.4.apk
+- **v1.5 সরাসরি APK:** https://github.com/asadujjamanscm-art/tallykhata/releases/download/v1.5/tallykhata-v1.5.apk
 
 | ফাইল | আকার | SHA-256 |
 | --- | --- | --- |
-| `tallykhata-v1.4.apk` | 4,759,900 bytes (প্রায় 4.5 MB) | `643c9223bd020183b6f10c5bb59451e4c5fd7a2f3820fd982ebbfd65d31c0d6f` |
+| `tallykhata-v1.5.apk` | 4,763,996 bytes (প্রায় 4.5 MB) | `ed093091383e013c565e36afc39e83251b8ff213534887300e0662123d4a5861` |
 
-প্যাকেজ: `com.salamtraders.tallykhata` · সংস্করণ 1.3 (versionCode 4)
+প্যাকেজ: `com.salamtraders.tallykhata` · সংস্করণ 1.5 (versionCode 6)
 
 ### ইনস্টল করার নিয়ম
 
-1. উপরের লিংক থেকে `tallykhata-v1.4.apk` ডাউনলোড করুন।
+1. উপরের লিংক থেকে `tallykhata-v1.5.apk` ডাউনলোড করুন।
 2. ডাউনলোড করা ফাইলে ট্যাপ করুন।
 3. Android "unknown apps" / অজানা অ্যাপ ইনস্টলের অনুমতি চাইলে, যে অ্যাপ দিয়ে ডাউনলোড করেছেন (যেমন Chrome বা Files) সেটির জন্য অনুমতি দিন (**Allow from this source**), তারপর আবার ইনস্টল করুন।
 4. ইনস্টল শেষ হলে TallyKhata খুলুন।
@@ -73,17 +73,17 @@ TallyKhata is a standalone Android app for everyday business bookkeeping — a t
 Get the latest release:
 
 - **All releases:** https://github.com/asadujjamanscm-art/tallykhata/releases/latest
-- **v1.4 direct APK:** https://github.com/asadujjamanscm-art/tallykhata/releases/download/v1.4/tallykhata-v1.4.apk
+- **v1.5 direct APK:** https://github.com/asadujjamanscm-art/tallykhata/releases/download/v1.5/tallykhata-v1.5.apk
 
 | File | Size | SHA-256 |
 | --- | --- | --- |
-| `tallykhata-v1.4.apk` | 4,759,900 bytes (about 4.5 MB) | `643c9223bd020183b6f10c5bb59451e4c5fd7a2f3820fd982ebbfd65d31c0d6f` |
+| `tallykhata-v1.5.apk` | 4,763,996 bytes (about 4.5 MB) | `ed093091383e013c565e36afc39e83251b8ff213534887300e0662123d4a5861` |
 
 Package: `com.salamtraders.tallykhata` · Version 1.3 (versionCode 4)
 
 ### How to install
 
-1. Download `tallykhata-v1.4.apk` from the link above.
+1. Download `tallykhata-v1.5.apk` from the link above.
 2. Tap the downloaded file.
 3. If Android asks about installing unknown apps, allow it for the app you downloaded with (for example Chrome or Files) — **Allow from this source** — then install again.
 4. Open TallyKhata when installation finishes.

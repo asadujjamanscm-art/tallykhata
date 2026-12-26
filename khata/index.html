@@ -127,6 +127,16 @@
   .act-btn:disabled{opacity:.45;cursor:default}
   .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .welcome{text-align:center;padding:18px 0 6px}
+  .welcome-ico{width:72px;height:72px;margin:0 auto 12px;border-radius:22px;background:var(--kh-soft);display:grid;place-items:center;color:var(--kh-primary)}
+  .welcome h1{margin:0;font-size:26px;font-weight:900;color:var(--kh-ink)}
+  .welcome p{margin:6px 0 0;color:var(--kh-muted);font-size:14.5px}
+  .welcome-btn{width:100%;min-height:56px;font-size:16px;border-radius:16px}
+  .tertiary{display:block;margin:14px auto 0;background:none;border:0;color:var(--kh-primary);font-weight:800;font-size:14.5px;min-height:44px;padding:10px 14px}
+  .setup-back{background:none;border:0;color:var(--kh-primary);font-weight:800;font-size:14.5px;min-height:44px;padding:8px 0}
+  .field-err{color:var(--kh-debo);font-size:13px;font-weight:700;margin-top:5px}
+  .field-err:empty{display:none}
+  .panel input{scroll-margin-top:90px;scroll-margin-bottom:120px}
   .seg button{border:1.5px solid var(--kh-line);background:var(--kh-card);color:var(--kh-muted);border-radius:14px;padding:13px 6px;font-size:15px;font-weight:800}
   .seg button.on{border-color:var(--kh-primary);color:var(--kh-primary);background:var(--kh-soft)}
   html[data-bt-theme="dark"] .seg button.on{color:#b8b8f8}
@@ -1318,6 +1328,14 @@ var KH_STR={
   bizName:['ব্যবসার নাম','Business name'],start:['শুরু করি','Start'],
   haveBackup:['আগের ব্যাকআপ থাকলে','If you have an earlier backup'],
   haveAccount:['আগে অ্যাকাউন্ট আছে? লগইন করি','Already have an account? Log in'],
+  newAccount:['নতুন অ্যাকাউন্ট খুলি','Create account'],
+  localStart:['অ্যাকাউন্ট ছাড়া শুরু করি','Start without an account'],
+  welcomeTagline:['বাকি হিসাব, সহজে।','Due accounts, made simple.'],
+  emailCodeNote:['ইমেইলে ৬ সংখ্যার কোড যাবে।','A 6-digit code will be sent to this email.'],
+  passHint:['কমপক্ষে ৬ অক্ষর।','At least 6 characters.'],
+  sendingCode:['কোড পাঠানো হচ্ছে…','Sending code…'],
+  loggingIn:['লগইন হচ্ছে…','Logging in…'],
+  mobileShortHint:['তাগাদা মেসেজে যাবে।','Shown in reminder messages.'],
   setupLoginNote:['আগের হিসাব ক্লাউড থেকে নেমে আসবে — নতুন করে ব্যবসার নাম দেওয়ার দরকার নেই।',
     'Your existing accounts will download from the cloud — no need to enter the business name again.'],
   setupLoginNoData:['লগইন হয়েছে, কিন্তু এই অ্যাকাউন্টে ক্লাউডে হিসাব পাওয়া যায়নি — নিচে ব্যবসার নাম দিয়ে শুরু করুন।',
@@ -2718,76 +2736,174 @@ function renderTagada(){
 /* ================= First-use setup =================
    Business name is NOT fixed: a fresh install asks for it. Existing
    installs already carry a stored name and never see this screen. */
+var khSetupStep=null; /* 'welcome' | 'business' */
 function renderSetup(){
   $('barTitle').textContent=T('khata');
-  /* v2.57/v1.1: an existing account can log in right here and pull
-     its cloud হিসাব down — setup is only for a brand-new business. */
-  $('app').innerHTML='<section class="panel" style="padding-top:24px">'+
-    '<div class="actions" style="margin-top:0"><button type="button" class="act-btn primary" id="setupLoginToggle">'+T('haveAccount')+'</button></div>'+
-    '<div class="note" style="margin-top:6px">'+T('setupLoginNote')+'</div>'+
-    '<div id="setupLoginBox" hidden>'+
-    '<label for="setupLoginPhone">'+T('syncPhone')+'</label>'+
-    '<input type="tel" id="setupLoginPhone" inputmode="numeric" autocomplete="username" value="">'+
-    passFieldHtml('setupLoginPass','syncPass','current-password')+
-    '<div class="err" id="setupLoginErr"></div>'+
-    '<div class="actions"><button type="button" class="act-btn primary" id="setupLoginBtn">'+T('syncLogin')+'</button>'+
-    '<button type="button" class="act-btn" id="setupForgotBtn">'+T('forgotPass')+'</button></div></div>'+
-    '<div class="f-group">'+T('newBusiness')+'</div>'+
-    '<h2>'+T('setupTitle')+'</h2>'+
-    '<div class="note">'+T('setupNote')+' '+T('signupNote')+'</div>'+
-    '<label for="setupBiz">'+T('bizName')+'</label><input type="text" id="setupBiz" value="">'+
-    '<label for="setupMobile">'+T('bizMobile')+'</label><input type="tel" id="setupMobile" inputmode="numeric" value="">'+
-    '<div class="note" style="margin-top:6px">'+T('bizMobileHint')+'</div>'+
-    '<div class="f-group">'+T('otherInfo')+'</div>'+
-    profileFieldsHtml('setup',{})+
-    '<div class="err" id="setupErr"></div>'+
-    '<div class="actions"><button type="button" class="act-btn primary" id="setupStart">'+T('start')+'</button></div>'+
-    '<label>'+T('haveBackup')+'</label>'+
-    fileBtnHtml('setupRestoreBtn','setupRestoreFile',T('restoreFromBackup'),'.json,application/json')+
-    '<div class="err" id="restoreErr"></div></section>';
-  $('setupLoginToggle').onclick=function(){
-    var box=$('setupLoginBox');box.hidden=!box.hidden;
-    if(!box.hidden)$('setupLoginPhone').focus();
-  };
-  $('setupForgotBtn').onclick=function(){openForgotPassSheet(renderSetup);};
-  $('setupLoginBtn').onclick=function(){
-    var phone=($('setupLoginPhone').value||'').replace(/[^0-9]/g,'');
-    var pass=$('setupLoginPass').value||'';
-    if(!/^01[0-9]{9}$/.test(phone)){showErr('setupLoginErr',T('syncBadPhone'));return;}
-    if(pass.length<6){showErr('setupLoginErr',T('syncShortPass'));return;}
-    var btn=$('setupLoginBtn');btn.disabled=true;
-    syncLogin(phone,pass).then(function(){
-      if(state&&String(state.business||'').trim()){
-        toast(T('syncDone'));go({view:'home'},true);
-      }else{
-        btn.disabled=false;showErr('setupLoginErr',T('setupLoginNoData'));
-      }
-    }).catch(function(){
-      btn.disabled=false;
-      showErr('setupLoginErr',!navigator.onLine?T('syncNetFail'):T('syncWrong'));
+  /* v2.61/v1.5: professional minimal first run. Welcome first —
+     create account (primary), log in (secondary), start without an
+     account (tertiary). Business setup is its own step asking only
+     business name + optional mobile; profile details live in
+     Settings, not here. Signup = mobile + password + recovery
+     email, verified by the 6-digit emailed code. */
+  var step=syncSession?'business':(khSetupStep||'welcome');
+  var langSeg='<div class="seg" style="margin-bottom:18px"><button type="button" id="setupLangBn" class="'+(khLang==='bn'?'on':'')+'">বাংলা</button>'+
+    '<button type="button" id="setupLangEn" class="'+(khLang==='en'?'on':'')+'">English</button></div>';
+  if(step==='welcome'){
+    $('app').innerHTML='<section class="panel" style="padding-top:24px">'+langSeg+
+      '<div class="welcome"><div class="welcome-ico"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>'+
+      '<h1>TallyKhata</h1><p>'+T('welcomeTagline')+'</p></div>'+
+      '<div class="actions"><button type="button" class="act-btn primary welcome-btn" id="setupSignupToggle">'+T('newAccount')+'</button></div>'+
+      '<div id="setupSignupBox" hidden>'+
+      '<label for="setupSignupBiz">'+T('bizName')+'</label>'+
+      '<input type="text" id="setupSignupBiz" autocomplete="organization" value="">'+
+      '<div class="field-err" id="setupSignupBizErr"></div>'+
+      '<label for="setupSignupPhone">'+T('syncPhone')+'</label>'+
+      '<input type="tel" id="setupSignupPhone" inputmode="numeric" autocomplete="username" value="">'+
+      '<div class="field-err" id="setupSignupPhoneErr"></div>'+
+      '<label for="setupSignupRecovery">'+T('syncRecovery')+'</label>'+
+      '<input type="email" id="setupSignupRecovery" autocomplete="email" value="">'+
+      '<div class="note" style="margin-top:5px">'+T('emailCodeNote')+'</div>'+
+      '<div class="field-err" id="setupSignupRecoveryErr"></div>'+
+      passFieldHtml('setupSignupPass','syncPass','new-password')+
+      '<div class="note" style="margin-top:5px">'+T('passHint')+'</div>'+
+      '<div class="field-err" id="setupSignupPassErr"></div>'+
+      '<div class="err" id="setupSignupErr"></div>'+
+      '<div class="actions"><button type="button" class="act-btn primary welcome-btn" id="setupSignupBtn">'+T('syncSignup')+'</button></div></div>'+
+      '<div class="actions"><button type="button" class="act-btn welcome-btn" id="setupLoginToggle">'+T('haveAccount')+'</button></div>'+
+      '<div id="setupLoginBox" hidden>'+
+      '<label for="setupLoginPhone">'+T('syncPhone')+'</label>'+
+      '<input type="tel" id="setupLoginPhone" inputmode="numeric" autocomplete="username" value="">'+
+      '<div class="field-err" id="setupLoginPhoneErr"></div>'+
+      passFieldHtml('setupLoginPass','syncPass','current-password')+
+      '<div class="field-err" id="setupLoginPassErr"></div>'+
+      '<div class="err" id="setupLoginErr"></div>'+
+      '<div class="actions"><button type="button" class="act-btn primary welcome-btn" id="setupLoginBtn">'+T('syncLogin')+'</button></div>'+
+      '<button type="button" class="tertiary" id="setupForgotBtn">'+T('forgotPass')+'</button></div>'+
+      '<button type="button" class="tertiary" id="setupLocalBtn">'+T('localStart')+'</button>'+
+      '</section>';
+    $('setupLangBn').onclick=function(){setLang('bn');};
+    $('setupLangEn').onclick=function(){setLang('en');};
+    $('setupLocalBtn').onclick=function(){khSetupStep='business';renderSetup();};
+    $('setupSignupToggle').onclick=function(){
+      var box=$('setupSignupBox');box.hidden=!box.hidden;
+      if(!box.hidden){$('setupLoginBox').hidden=true;$('setupSignupBiz').focus();}
+    };
+    $('setupLoginToggle').onclick=function(){
+      var box=$('setupLoginBox');box.hidden=!box.hidden;
+      if(!box.hidden){$('setupSignupBox').hidden=true;$('setupLoginPhone').focus();}
+    };
+    $('setupForgotBtn').onclick=function(){openForgotPassSheet(renderSetup);};
+    $('setupSignupBtn').onclick=function(){
+      var biz=($('setupSignupBiz').value||'').trim();
+      var phone=($('setupSignupPhone').value||'').replace(/[^0-9]/g,'');
+      var pass=$('setupSignupPass').value||'';
+      var rec=($('setupSignupRecovery').value||'').trim();
+      var ok=true;
+      $('setupSignupBizErr').textContent=biz?'':T('bizNameReq');
+      if($('setupSignupBizErr').textContent)ok=false;
+      $('setupSignupPhoneErr').textContent=/^01[0-9]{9}$/.test(phone)?'':T('syncBadPhone');
+      if($('setupSignupPhoneErr').textContent)ok=false;
+      $('setupSignupPassErr').textContent=pass.length>=6?'':T('syncShortPass');
+      if($('setupSignupPassErr').textContent)ok=false;
+      $('setupSignupRecoveryErr').textContent=!rec?T('syncEmailReq')
+        :(!khValidEmail(rec)?T('syncBadEmail'):'');
+      if($('setupSignupRecoveryErr').textContent)ok=false;
+      if(!ok)return;
+      var sbtn=$('setupSignupBtn');sbtn.disabled=true;sbtn.textContent=T('sendingCode');
+      syncSendSignupCode(phone,rec).then(function(){
+        sbtn.disabled=false;sbtn.textContent=T('syncSignup');
+        openEmailCodeSheet({title:T('verifyEmailTitle'),note:T('verifyEmailNote'),
+          email:rec,confirmLabel:T('verifyBtn'),
+          onResend:function(){return syncSendSignupCode(phone,rec);},
+          onVerify:function(code){
+            return syncSignup(phone,pass,rec,code).then(function(){
+              var save=(state&&String(state.business||'').trim())
+                ? Promise.resolve()
+                : commit(function(next){next.business=biz;next.businessMobile=phone;
+                    if(!next.hisabStartDate)next.hisabStartDate=todayIso();});
+              return save.then(function(){
+                closeSheet();toast(T('signupDone'));khSetupStep=null;
+                go({view:'home'},true);
+              });
+            });
+          }});
+      }).catch(function(err){
+        sbtn.disabled=false;sbtn.textContent=T('syncSignup');
+        showErr('setupSignupErr',signupErrText(err));
+      });
+    };
+    $('setupLoginBtn').onclick=function(){
+      var phone=($('setupLoginPhone').value||'').replace(/[^0-9]/g,'');
+      var pass=$('setupLoginPass').value||'';
+      var ok=true;
+      $('setupLoginPhoneErr').textContent=/^01[0-9]{9}$/.test(phone)?'':T('syncBadPhone');
+      if($('setupLoginPhoneErr').textContent)ok=false;
+      $('setupLoginPassErr').textContent=pass.length>=6?'':T('syncShortPass');
+      if($('setupLoginPassErr').textContent)ok=false;
+      if(!ok)return;
+      var btn=$('setupLoginBtn');btn.disabled=true;btn.textContent=T('loggingIn');
+      syncLogin(phone,pass).then(function(){
+        if(state&&String(state.business||'').trim()){
+          toast(T('syncDone'));go({view:'home'},true);
+        }else{
+          khSetupStep='business';renderSetup();
+          showErr('setupErr',T('setupLoginNoData'));
+        }
+      }).catch(function(){
+        btn.disabled=false;btn.textContent=T('syncLogin');
+        showErr('setupLoginErr',!navigator.onLine?T('syncNetFail'):T('syncWrong'));
+      });
+    };
+  }else{
+    $('app').innerHTML='<section class="panel" style="padding-top:24px">'+langSeg+
+      (syncSession
+        ? '<div class="note">'+T('syncAs')+'<b>'+esc(syncSession.phone)+'</b></div>'
+        : '<button type="button" class="setup-back" id="setupBackBtn">'+T('back')+'</button>')+
+      '<h2>'+T('setupTitle')+'</h2>'+
+      '<label for="setupBiz">'+T('bizName')+'</label><input type="text" id="setupBiz" value="">'+
+      '<div class="field-err" id="setupBizErr"></div>'+
+      '<label for="setupMobile">'+T('syncPhone')+'</label>'+
+      '<input type="tel" id="setupMobile" inputmode="numeric" value="">'+
+      '<div class="note" style="margin-top:5px">'+T('mobileShortHint')+'</div>'+
+      '<div class="field-err" id="setupMobileErr"></div>'+
+      '<div class="err" id="setupErr"></div>'+
+      '<div class="actions"><button type="button" class="act-btn primary welcome-btn" id="setupStart">'+T('start')+'</button></div>'+
+      '<button type="button" class="tertiary" id="setupRestoreBtn">'+T('restoreFromBackup')+'</button>'+
+      '<input type="file" id="setupRestoreFile" accept=".json,application/json" hidden>'+
+      '<div class="err" id="restoreErr"></div></section>';
+    $('setupLangBn').onclick=function(){setLang('bn');};
+    $('setupLangEn').onclick=function(){setLang('en');};
+    if(!syncSession)$('setupBackBtn').onclick=function(){
+      khSetupStep='welcome';renderSetup();};
+    $('setupStart').onclick=function(){
+      var name=$('setupBiz').value.trim();
+      $('setupBizErr').textContent=name?'':T('bizNameReq');
+      var mob=($('setupMobile').value||'').replace(/[^0-9]/g,'');
+      var mobOk=/^01[0-9]{9}$/.test(mob);
+      $('setupMobileErr').textContent=mobOk?'':T('syncBadPhone');
+      if(!name||!mobOk)return;
+      var mv={mobile:mob};
+      var btn=$('setupStart');btn.disabled=true;
+      commit(function(next){next.business=name;next.businessMobile=mv.mobile;
+        if(!next.hisabStartDate)next.hisabStartDate=todayIso();})
+        .then(function(){khSetupStep=null;go({view:'home'},true);})
+        .catch(function(){btn.disabled=false;showErr('setupErr',T('saveFail'));});
+    };
+    wireFileBtn('setupRestoreBtn','setupRestoreFile');
+    $('setupRestoreFile').addEventListener('change',function(){
+      var f=this.files&&this.files[0];if(!f)return;
+      f.text().then(function(text){previewRestore(text);})
+        .catch(function(){showErr('restoreErr',T('fileReadFail'));});
+      this.value='';
     });
-  };
-  $('setupStart').onclick=function(){
-    var name=$('setupBiz').value.trim();
-    if(!name){showErr('setupErr',T('bizNameReq'));return;}
-    var mv=khValidateBizMobile($('setupMobile').value);
-    if(!mv.ok){showErr('setupErr',mv.error);return;}
-    var prof=readProfileFields('setup');
-    var btn=$('setupStart');btn.disabled=true;
-    commit(function(next){next.business=name;next.businessMobile=mv.mobile;
-      if(!next.hisabStartDate)next.hisabStartDate=todayIso();
-      next.ownerName=prof.ownerName;next.businessType=prof.businessType;
-      next.businessAddress=prof.businessAddress;next.businessAgeYears=prof.businessAgeYears;})
-      .then(function(){if(prof.nid)nidSet(prof.nid);})
-      .then(function(){go({view:'home'},true);})
-      .catch(function(){btn.disabled=false;showErr('setupErr',T('saveFail'));});
-  };
-  wireFileBtn('setupRestoreBtn','setupRestoreFile');
-  $('setupRestoreFile').addEventListener('change',function(){
-    var f=this.files&&this.files[0];if(!f)return;
-    f.text().then(function(text){previewRestore(text);})
-      .catch(function(){showErr('restoreErr',T('fileReadFail'));});
-    this.value='';
+  }
+  /* Keyboard must not cover the field being typed in. */
+  Array.prototype.forEach.call(document.querySelectorAll('#app input'),function(inp){
+    inp.addEventListener('focus',function(){
+      setTimeout(function(){
+        if(inp.scrollIntoView)inp.scrollIntoView({block:'center',behavior:'smooth'});
+      },250);
+    });
   });
 }
 

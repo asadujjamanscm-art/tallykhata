@@ -193,3 +193,31 @@ live edge test (throwaway number, example.com email): legacy signup
 refused, invalid email rejected, code sent, wrong code rejected,
 no khata account created, test OTP user deleted and verified gone.
 Correct-code delivery to a real inbox still needs an on-device test.
+
+## v1.5 (versionCode 6)
+
+Derived from Business Tools v2.61 (vc73) the same way. Changes vs
+v1.4: professional minimal first run. Welcome screen first
+(TallyKhata identity, বাংলা|English toggle): "নতুন অ্যাকাউন্ট খুলি /
+Create account" primary, "আগে অ্যাকাউন্ট আছে? লগইন করি" secondary,
+"অ্যাকাউন্ট ছাড়া শুরু করি / Start without an account" tertiary.
+Signup requires প্রতিষ্ঠানের নাম (institution/business name, must),
+ফোন নম্বর (one phone field serves account login + business
+contact), ইমেইল ঠিকানা (recovery email, 6-digit code verified)
+and password (show/hide, length hint) — nothing else; inline
+BN/EN validation, loading state on submit, resend cooldown in the
+code sheet. After signup the name + phone are saved and the app
+opens straight to home. Local start asks only business name +
+phone, both required, with a back button to welcome. Optional
+profile fields (owner name, business type, NID, business age,
+address) no longer appear on the first-run path; they remain in
+Settings. APK `tallykhata-v1.5.apk`, 4,763,996 bytes, SHA-256
+`ed093091383e013c565e36afc39e83251b8ff213534887300e0662123d4a5861`,
+same pinned certificate, apksigner v2+v3 verifies, zipalign pass.
+Entry diff vs v1.4: AndroidManifest.xml and khata asset only
+(481/483 byte-identical). Business Tools v2.61: 5,367,281 bytes,
+SHA-256
+`8bc1ba76f5919d63f7fb6789d4929c4145e5d2b15442d507b991181c4c8dce4e`,
+entry diff vs v2.60 manifest + khata asset only (496/498
+byte-identical, other 10 tools untouched). Tests: 477 khata
+checks, 0 failures; theme/bank-tools/export-naming ALL PASS.
