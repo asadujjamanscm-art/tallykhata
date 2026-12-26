@@ -9,9 +9,9 @@ zipaligned and signed with the real apksigner + pinned keystore
 is ever hand-rolled. Keystore passwords come from the environment
 (KS_PASS / KEY_PASS / KEY_ALIAS), never from this file.
 
-Deliberate changes vs business-tools-v2.56.apk:
+Deliberate changes vs business-tools-v2.57.apk:
   * AndroidManifest.xml (binary): package -> com.salamtraders.tallykhata,
-    versionCode 68 -> 1, versionName 2.56 -> 1.0, FileProvider/startup/
+    versionCode 69 -> 2, versionName 2.57 -> 1.1, FileProvider/startup/
     dynamic-receiver authorities re-based to the new package,
     MANAGE_EXTERNAL_STORAGE permission removed (khata does not use
     Downloads auto-detect; exports go through MediaStore), debuggable
@@ -46,10 +46,10 @@ import zipfile
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC_APK = os.path.join(ROOT, "business-tools-v2.56.apk")
+SRC_APK = os.path.join(ROOT, "business-tools-v2.57.apk")
 OUT_UNSIGNED = "/tmp/tallykhata-build/tallykhata-unsigned.apk"
 OUT_ALIGNED = "/tmp/tallykhata-build/tallykhata-aligned.apk"
-OUT_APK = os.path.join(ROOT, "tallykhata-v1.0.apk")
+OUT_APK = os.path.join(ROOT, "tallykhata-v1.1.apk")
 BT = os.path.expanduser("~/android-sdk/build-tools/35.0.0")
 JAVA_HOME = os.path.expanduser("~/jdk-21")
 ANDROID_JAR = os.path.expanduser("~/android-sdk/platforms/android-36/android.jar")
@@ -146,7 +146,7 @@ def patch_manifest(data):
             NEW_PKG + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
         OLD_PKG + ".fileprovider": NEW_PKG + ".fileprovider",
         OLD_PKG + ".androidx-startup": NEW_PKG + ".androidx-startup",
-        "2.56": "1.0",
+        "2.57": "1.1",
         # NOTE: OLD_PKG + ".MainActivity" intentionally NOT renamed:
         # that is the real class name inside classes10.dex.
     }
@@ -186,8 +186,8 @@ def patch_manifest(data):
                     continue
             if "versionCode" in attrs:
                 a, _, a_type, a_data = attrs["versionCode"]
-                assert a_type == 0x10 and a_data == 68, (a_type, a_data)
-                struct.pack_into("<I", chunk, a + 16, 1)
+                assert a_type == 0x10 and a_data == 69, (a_type, a_data)
+                struct.pack_into("<I", chunk, a + 16, 2)
                 patched["versionCode"] += 1
             if "debuggable" in attrs:
                 a, _, a_type, a_data = attrs["debuggable"]
@@ -254,40 +254,39 @@ def gradient(size, top=INDIGO, bottom=INDIGO_DARK):
 
 
 def draw_ledger(img, cx, cy, w):
-    """White ledger book centred at (cx, cy), width w, on img (RGBA)."""
+    """Bold white ledger perfectly centred at (cx, cy) incl. shadow.
+
+    v1.1 icon fix: big taka sign + thick red/green tally bars,
+    readable at launcher size. Artwork bounding box (page + offset
+    back cover) is centred on (cx, cy) for adaptive-icon masking.
+    """
+    from PIL import ImageFont
     d = ImageDraw.Draw(img)
-    h = w * 1.18
-    x0, y0, x1, y1 = cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
-    r = w * 0.09
-    # cover shadow / back cover peeking at right+bottom
-    d.rounded_rectangle([x0 + w * 0.045, y0 + w * 0.045, x1 + w * 0.045, y1 + w * 0.045],
+    h = w * 1.12
+    off = w * 0.045
+    x0, y0 = cx - (w + off) / 2, cy - (h + off) / 2
+    x1, y1 = x0 + w, y0 + h
+    r = w * 0.10
+    d.rounded_rectangle([x0 + off, y0 + off, x1 + off, y1 + off],
                         radius=r, fill=LAVENDER + (255,))
-    # page
     d.rounded_rectangle([x0, y0, x1, y1], radius=r, fill=PAGE + (255,))
-    # spine
-    spine_w = w * 0.16
-    d.rounded_rectangle([x0, y0, x0 + spine_w, y1], radius=r, fill=INDIGO + (255,))
+    spine_w = w * 0.17
+    d.rounded_rectangle([x0, y0, x0 + spine_w, y1], radius=min(r, spine_w / 2), fill=INDIGO + (255,))
     d.rectangle([x0 + spine_w - r, y0, x0 + spine_w, y1], fill=INDIGO + (255,))
-    # header band
-    hx0 = x0 + spine_w + w * 0.09
-    hx1 = x1 - w * 0.09
-    d.rounded_rectangle([hx0, y0 + h * 0.10, hx1, y0 + h * 0.22],
-                        radius=w * 0.035, fill=LAVENDER + (255,))
-    # ruled lines
-    for i in range(3):
-        ly = y0 + h * (0.34 + i * 0.13)
-        d.line([(hx0, ly), (hx1, ly)], fill=LINE + (255,), width=max(2, int(w * 0.028)))
-    # tally marks: four verticals + diagonal, red left column, green right
-    def tally(tx, ty, tw, th, colour):
-        lw = max(2, int(w * 0.045))
-        for i in range(4):
-            x = tx + i * (tw / 3)
-            d.line([(x, ty), (x, ty + th)], fill=colour + (255,), width=lw)
-        d.line([(tx - tw * 0.12, ty + th * 0.92), (tx + tw * 1.12, ty + th * 0.08)],
-               fill=colour + (255,), width=lw)
-    tw = w * 0.20
-    tally(hx0 + w * 0.02, y0 + h * 0.74, tw, h * 0.17, RED)
-    tally(hx1 - tw - w * 0.02, y0 + h * 0.74, tw, h * 0.17, GREEN)
+    font = ImageFont.truetype(
+        "/usr/share/fonts/truetype/noto/NotoSansBengali-Black.ttf",
+        int(w * 0.50))
+    d.text(((x0 + spine_w + x1) / 2, y0 + h * 0.29), chr(0x09F3),
+           font=font, fill=(30, 27, 75, 255), anchor="mm")
+    bw, gap, bh = w * 0.075, w * 0.045, h * 0.30
+    total = 6 * bw + 5 * gap
+    bx = (x0 + spine_w + x1) / 2 - total / 2
+    by = y0 + h * 0.58
+    for i in range(6):
+        colour = RED if i < 3 else GREEN
+        d.rounded_rectangle([bx, by, bx + bw, by + bh],
+                            radius=max(0, min(bw * 0.45, (bw - 2) / 2)), fill=colour + (255,))
+        bx += bw + gap
     return img
 
 
@@ -298,10 +297,10 @@ def icon_png(size, kind):
         img = gradient(S).convert("RGBA")
     elif kind == "foreground":
         img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-        draw_ledger(img, S / 2, S / 2, S * 0.52)  # inside adaptive safe zone
+        draw_ledger(img, S / 2, S / 2, S * 0.58)  # centred in adaptive safe zone
     else:
         img = gradient(S).convert("RGBA")
-        draw_ledger(img, S / 2, S / 2, S * 0.56)
+        draw_ledger(img, S / 2, S / 2, S * 0.70)
         if kind == "round":
             mask = Image.new("L", (S, S), 0)
             ImageDraw.Draw(mask).ellipse([0, 0, S, S], fill=255)
@@ -326,7 +325,7 @@ def splash_png(w, h, night):
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, tile, tile],
                                            radius=int(tile * 0.22), fill=255)
     tile_img.putalpha(mask)
-    draw_ledger(tile_img, tile / 2, tile / 2, tile * 0.56)
+    draw_ledger(tile_img, tile / 2, tile / 2, tile * 0.68)
     img.paste(tile_img, ((W - tile) // 2, (H - tile) // 2), tile_img)
     img = img.resize((w, h), Image.LANCZOS)
     buf = io.BytesIO()
@@ -444,7 +443,8 @@ ENTRY_SHIM = """<!doctype html>
 <meta name="theme-color" content="#f4f3fa">
 <title>TallyKhata</title>
 <style>html,body{margin:0;height:100%;background:#f4f3fa}</style>
-<script>window.location.replace('./khata/index.html');</script>
+<script>try{sessionStorage.setItem('tallykhataStandalone','1');}catch(e){}
+window.location.replace('./khata/index.html');</script>
 </head>
 <body></body>
 </html>

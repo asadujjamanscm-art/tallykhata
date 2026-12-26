@@ -1309,6 +1309,12 @@ var KH_STR={
     'This name will appear on the TallyKhata home, reports and backups. It can be changed later in Settings.'],
   bizName:['ব্যবসার নাম','Business name'],start:['শুরু করি','Start'],
   haveBackup:['আগের ব্যাকআপ থাকলে','If you have an earlier backup'],
+  haveAccount:['আগে অ্যাকাউন্ট আছে? লগইন করি','Already have an account? Log in'],
+  setupLoginNote:['আগের হিসাব ক্লাউড থেকে নেমে আসবে — নতুন করে ব্যবসার নাম দেওয়ার দরকার নেই।',
+    'Your existing accounts will download from the cloud — no need to enter the business name again.'],
+  setupLoginNoData:['লগইন হয়েছে, কিন্তু এই অ্যাকাউন্টে ক্লাউডে হিসাব পাওয়া যায়নি — নিচে ব্যবসার নাম দিয়ে শুরু করুন।',
+    'Logged in, but no cloud accounts were found for this account — start below with the business name.'],
+  newBusiness:['নতুন ব্যবসা','New business'],
   restoreFromBackup:['ব্যাকআপ থেকে ফিরিয়ে আনি','Restore from backup'],
   bizNameReq:['ব্যবসার নাম লিখতে হবে।','Business name is required.'],
   bizNameEmpty:['ব্যবসার নাম খালি রাখা যাবে না।','Business name cannot be empty.'],
@@ -1641,6 +1647,12 @@ function menuSheet(title,options){
 /* Routing: every screen pushes a history entry, so Android back
    (WebView history) walks back inside the tool, then to app Home. */
 var route={view:'home'};
+/* Standalone TallyKhata shim sets this flag: there is no dashboard
+   behind the root, so the header back arrow hides at root/setup
+   instead of looping through the entry shim. Android back exits. */
+function khStandalone(){
+  try{return sessionStorage.getItem('tallykhataStandalone')==='1';}catch(e){return false;}
+}
 function go(next,replace){
   route=next;
   try{
@@ -2675,7 +2687,19 @@ function renderTagada(){
    installs already carry a stored name and never see this screen. */
 function renderSetup(){
   $('barTitle').textContent=T('khata');
+  /* v2.57/v1.1: an existing account can log in right here and pull
+     its cloud হিসাব down — setup is only for a brand-new business. */
   $('app').innerHTML='<section class="panel" style="padding-top:24px">'+
+    '<div class="actions" style="margin-top:0"><button type="button" class="act-btn primary" id="setupLoginToggle">'+T('haveAccount')+'</button></div>'+
+    '<div class="note" style="margin-top:6px">'+T('setupLoginNote')+'</div>'+
+    '<div id="setupLoginBox" hidden>'+
+    '<label for="setupLoginPhone">'+T('syncPhone')+'</label>'+
+    '<input type="tel" id="setupLoginPhone" inputmode="numeric" autocomplete="username" value="">'+
+    passFieldHtml('setupLoginPass','syncPass','current-password')+
+    '<div class="err" id="setupLoginErr"></div>'+
+    '<div class="actions"><button type="button" class="act-btn primary" id="setupLoginBtn">'+T('syncLogin')+'</button>'+
+    '<button type="button" class="act-btn" id="setupForgotBtn">'+T('forgotPass')+'</button></div></div>'+
+    '<div class="f-group">'+T('newBusiness')+'</div>'+
     '<h2>'+T('setupTitle')+'</h2>'+
     '<div class="note">'+T('setupNote')+' '+T('signupNote')+'</div>'+
     '<label for="setupBiz">'+T('bizName')+'</label><input type="text" id="setupBiz" value="">'+
@@ -2688,6 +2712,28 @@ function renderSetup(){
     '<label>'+T('haveBackup')+'</label>'+
     fileBtnHtml('setupRestoreBtn','setupRestoreFile',T('restoreFromBackup'),'.json,application/json')+
     '<div class="err" id="restoreErr"></div></section>';
+  $('setupLoginToggle').onclick=function(){
+    var box=$('setupLoginBox');box.hidden=!box.hidden;
+    if(!box.hidden)$('setupLoginPhone').focus();
+  };
+  $('setupForgotBtn').onclick=function(){openForgotPassSheet(renderSetup);};
+  $('setupLoginBtn').onclick=function(){
+    var phone=($('setupLoginPhone').value||'').replace(/[^0-9]/g,'');
+    var pass=$('setupLoginPass').value||'';
+    if(!/^01[0-9]{9}$/.test(phone)){showErr('setupLoginErr',T('syncBadPhone'));return;}
+    if(pass.length<6){showErr('setupLoginErr',T('syncShortPass'));return;}
+    var btn=$('setupLoginBtn');btn.disabled=true;
+    syncLogin(phone,pass).then(function(){
+      if(state&&String(state.business||'').trim()){
+        toast(T('syncDone'));go({view:'home'},true);
+      }else{
+        btn.disabled=false;showErr('setupLoginErr',T('setupLoginNoData'));
+      }
+    }).catch(function(){
+      btn.disabled=false;
+      showErr('setupLoginErr',!navigator.onLine?T('syncNetFail'):T('syncWrong'));
+    });
+  };
   $('setupStart').onclick=function(){
     var name=$('setupBiz').value.trim();
     if(!name){showErr('setupErr',T('bizNameReq'));return;}
@@ -3265,7 +3311,7 @@ function wireSyncPanel(){
   var lo=$('syncLogoutBtn');
   if(lo)lo.onclick=function(){syncLogout();renderSettings();};
 }
-function openForgotPassSheet(){
+function openForgotPassSheet(onDone){
   openSheet('<div class="sheet-title">'+T('forgotPass')+'</div>'+
     '<label for="fpPhone">'+T('syncPhone')+'</label>'+
     '<input type="tel" id="fpPhone" inputmode="numeric" value="">'+
@@ -3301,7 +3347,8 @@ function openForgotPassSheet(){
             token:d.access_token,
             body:{action:'resetPassword',phone:phone,newPassword:np}});
         }).then(function(){
-          closeSheet();toast(T('passResetDone'));renderSettings();
+          closeSheet();toast(T('passResetDone'));
+          if(onDone)onDone();else renderSettings();
         }).catch(function(err){
           $('fpReset').disabled=false;
           showErr('fpErr2',err.message||T('syncFail'));
@@ -4371,6 +4418,8 @@ function render(){
   document.body.classList.toggle('tally-view',v==='home'&&!!(state&&String(state.business||'').trim()));
   var hasBiz=!!(state&&String(state.business||'').trim());
   $('backbar').style.display=((v==='entry'||v==='cashEntry')&&hasBiz)?'none':'';
+  $('backBtn').style.visibility=
+    (khStandalone()&&(!hasBiz||v==='home'||v==='cashbox'))?'hidden':'';
   document.body.classList.toggle('entry-view',(v==='entry'||v==='cashEntry')&&hasBiz);
   $('tabbar').hidden=!(hasBiz&&(v==='home'||v==='cashbox'));
   $('tabTally').className=v==='home'?'on':'';

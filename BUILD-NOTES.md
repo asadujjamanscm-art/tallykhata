@@ -110,3 +110,17 @@ fresh-start/signup or login with the existing khata account and sync
 pull, one back press at khata root exiting, inner-screen back, entry /
 export to Downloads / WhatsApp share, status-bar look. None of this was
 tested on a device.
+
+## v1.1 (versionCode 2)
+
+Derived from Business Tools v2.57 (vc69) the same way. Changes vs
+v1.0: khata code adds login on the first-use setup screen
+("আগে অ্যাকাউন্ট আছে? লগইন করি" → cloud login → হিসাব downloads,
+setup skipped); entry shim sets a `tallykhataStandalone`
+sessionStorage flag so the header back arrow hides at root/setup
+(no shim loop; Android back exits); launcher icon/splash redrawn
+bold and perfectly centred in the adaptive safe zone (big ৳ +
+thick red/green tally bars). APK `tallykhata-v1.1.apk`,
+4,759,900 bytes, SHA-256
+`6165e01bd577f48dfaa166a164138aeb753bf65e7e943c4db7ee451dd9b5ed5c`,
+same pinned certificate, apksigner v2+v3 verifies, zipalign pass.
